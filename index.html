@@ -1589,6 +1589,20 @@
   .tw-ans{margin-top:6px;font-size:1.5em;font-weight:900;background:#fff;color:var(--text);display:inline-block;border-radius:14px;padding:2px 14px}
   .tw-ans b{color:#2b8a3e}
   .choices.tw-c3{grid-template-columns:repeat(3,1fr)}
+  /* v3.34 ボスの かい・なぞの へや */
+  .tw-bfig{width:120px;height:110px}
+  .tw-bfig svg,.tw-bfig .ub-img{width:100%;height:100%;overflow:visible}
+  .tw-bfig.hit{animation:lbHit .45s ease}
+  .tw-bfig.atk{animation:lbAtk .6s ease}
+  .tw-bfig.down{animation:lbDown 1.6s ease forwards}
+  .lb-hp.tw-hp{width:180px;margin:0 auto;height:18px}
+  .tw-dots.boss{flex-direction:column;align-items:center;gap:2px;margin:4px 0}
+  .tw-dots .tw-nzi{font-size:1.1em;margin-right:2px}
+  #twScreen.tw-bossf .tw-floor{font-size:2.2em}
+  #twScreen.tw-bossf .tw-field{height:230px}
+  .tw-tower span{white-space:nowrap;font-size:.8em}
+  .tw-dmg{position:absolute;left:50%;top:40%;transform:translateX(-50%);font-style:normal;font-weight:900;font-size:1.6em;color:#ffe08a;text-shadow:0 2px 4px #000;animation:lbPopIn .35s ease both}
+  .tw-old{color:#c9c4ff!important;font-weight:normal!important}
   .lb-ov.tw-team-ov{justify-content:flex-start;padding:14px 12px}
   .lb-ov.tw-team-ov>*{flex-shrink:0}
   .tw-team-ov .lb-rule{width:min(340px,96%);font-size:.8em;box-sizing:border-box}
@@ -1629,7 +1643,7 @@
   <div class="header">
     <div class="title-row">
       <h1>🐱 九九チャレンジ</h1>
-      <span class="version-badge">v3.33</span>
+      <span class="version-badge">v3.34</span>
     </div>
     <div class="stopwatch" id="stopwatch">0.0秒</div>
   </div>
@@ -1645,7 +1659,7 @@
       <!-- 図鑑の表紙 -->
       <!-- モンスターの せかい（9つの すみか） -->
       <div class="world">
-        <div class="world-title"><small>81ぴきの モンスターを あつめて そだてよう</small>九九チャレンジ<span class="version-badge" id="verBadge">v3.33</span></div>
+        <div class="world-title"><small>81ぴきの モンスターを あつめて そだてよう</small>九九チャレンジ<span class="version-badge" id="verBadge">v3.34</span></div>
         <div class="world-count" id="coverCount"></div>
         <div class="world-map" id="worldMap"></div>
         <p class="world-hint">すみかを タッチすると 図鑑が ひらくよ</p>
@@ -5014,7 +5028,7 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
       rushBox.className = 'lb-box rush-box hidden'; rushBox.innerHTML = '';
       return;
     }
-    const v = rvInfo(), rs = ubLoad().rush || {};
+    const v = rvInfo();
     const win = v.r.win ? '<div class="lb-best">🛡️ おいはらった かいすう ' + v.r.win + '</div>' : '';
     if(v.due){
       rvBox.className = 'lb-box rv-box open';
@@ -5027,13 +5041,8 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
       rvBox.innerHTML = '<div class="lb-fig rv-fig">' + wasureSVG() + '<i class="rv-z">💤</i></div><div class="lb-tx"><h3>💤 ワスレドンは ねむって いる…</h3>' +
         '<p>あと <b>' + v.left + '日</b>で めを さますかも。<br>それまで 九九を わすれないでね。</p>' + win + '</div>';
     }
-    rushBox.className = 'lb-box rush-box open';
-    rushBox.innerHTML = '<div class="lb-fig rush-fig"><span class="r1">' + wasureSVG() + '</span><span class="r2">' + ubBossImg('kd') + '</span><span class="r3">' + ubBossImg('tk') + '</span></div>' +
-      '<div class="lb-tx"><h3>🏁 ボスラッシュ</h3><p>ワスレドン → ククドラ → トキクイを つづけて たおそう! あいだに「九九の ひょうの なぞ」も あるよ。</p>' +
-      (rs.clear ? '<div class="lb-best">🏁 クリア ' + rs.clear + 'かい　ベスト ' + lbTime(rs.time) + '</div>'
-        : rs.far ? '<div class="lb-best">🚩 さいこう:' + bxStageName(Math.min(rs.far, RUSH.stages.length - 1)) + ' まで</div>' : '') +
-      '<div class="lb-btns"><button id="rushGoBtn">🏁 ちょうせん</button></div></div>';
-    $lb('rushGoBtn').addEventListener('click', () => bxStart('rush'));
+    // v3.34 ボスラッシュは 九九の とうに 統合した(ボスの かい・なぞの かい)。入口は 出さない(bxStart('rush') の しくみは のこして ある)
+    rushBox.className = 'lb-box rush-box hidden'; rushBox.innerHTML = '';
   }
   function bxStageName(i){ const k = RUSH.stages[i].k; return k === 'nazo' ? (i < 2 ? '1つめの なぞ' : '2つめの なぞ') : BX_NAME[k]; }
 
@@ -5568,9 +5577,13 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
   // おうぎ:その段の 上り・下り・ランダムを ぜんぶ 新しい プラチナの タイム(DAN_TH)で クリアすると、その段の ぬしが おぼえる。
   //   ベスト3(kuku_challenge_best3_v1_dan*)から 計算する。まえの きじゅんで とった 💎は のこるが、おうぎには かぞえない
   // 九九の とう:1かい 5問。のぼるほど 1問の 時間が みじかく なる。1回 まちがえたら おわり(おうぎで ふせげる)
-  // データ kuku_tower_v1:{best:とうはした かい, date:"さいこうを 出した日", play:回数, team:[えらんだ 段...], og:[おぼえた 段...]}
+  // データ kuku_tower_v1:{best:とうはした かい, date:"さいこうを 出した日", play:回数, beat:たおした ボスの 合計, team:[えらんだ 段...], og:[おぼえた 段...]}
   const TW_KEY = 'kuku_tower_v1';
-  const TW = {per:5, ms0:5000, step:300, min:1500, mushi:[[7, 2], [4, 1]], team:3, start:3, quick:1000, plus:300, sun:5};
+  const TW = {per:5, ms0:5000, step:300, min:1500, mushi:[[7, 2], [4, 1]], team:3, start:3, quick:1000, plus:300, sun:5,
+    bossEvery:10, nazoEvery:5, atk:6, boss:[{k:'ws', hp:48}, {k:'kd', hp:48}, {k:'tk', hp:60}]};
+  //   v3.34 ボスラッシュを とりこんだ:10かいごとに ボスの かい(ワスレドン → ククドラ → トキクイ の じゅん。40かいから また ワスレドン)、
+  //   5かいごとに なぞの かい(九九の ひょうの なぞ 3問。時間なし。ぜんぶ 正解で まもり +1)。
+  //   ボスは HP を けずりきると かち(1問 こうげき力 atk。やく 8〜10問)
   //   per:1かいの 問題 / ms0:1かいの 1問の 時間 / step:1かい のぼるごとに みじかく なる 時間 / min:いちばん みじかい 時間
   //   mushi:[○かい いじょうで □の 九九を ○問] / team:えらべる ぬし / start・quick・plus・sun:おうぎの 数値
   const OG = [
@@ -5637,14 +5650,19 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
     [[14, 30, 30, 50], [30, 48, 26, 54], [48, 66, 22, 58], [66, 82, 18, 62]].map((r, i) =>
       '<path d="M' + (r[2] + 2) + ' ' + r[0] + 'H' + (r[3] - 2) + 'L' + r[3] + ' ' + r[1] + 'H' + r[2] + 'Z" fill="' + ['#b197fc', '#9775fa', '#7950f2', '#5f3dc4'][i] + '" stroke="#2b2b3a" stroke-width="2" stroke-linejoin="round"/>' +
       '<rect x="36" y="' + (r[0] + 4) + '" width="8" height="9" rx="4" fill="#ffe08a" stroke="#2b2b3a" stroke-width="1.5"/>').join('') + '</svg>';
+  // v3.34 むかしの ボスラッシュの きろく(九九の とうに 統合する まえ)
+  function twOldRushHTML(){
+    const r = ubLoad().rush || {};
+    return r.clear ? '<div class="lb-best tw-old">🏁 むかしの ボスラッシュ:クリア ' + r.clear + 'かい・ベスト ' + lbTime(r.time) + '</div>' : '';
+  }
   function renderTwBox(){
     if(!twUnlocked()){ twBox.className = 'lb-box tw-box hidden'; twBox.innerHTML = ''; return; }
     ogSync();
     const d = twLoad();
     twBox.className = 'lb-box tw-box open';
     twBox.innerHTML = '<div class="lb-fig tw-fig">' + twTowerSVG() + '</div><div class="lb-tx"><h3>🗼 九九の とう</h3>' +
-      '<p>1かい ' + TW.per + '問。上に のぼるほど 時間が みじかく なる。1回 まちがえたら おわり!</p>' +
-      '<div class="lb-best">' + (d.best ? '🏆 さいこう ' + d.best + 'かい　' : '') + '🔥 おうぎ ' + ogList().length + ' / 9</div>' +
+      '<p>1かい ' + TW.per + '問。上に のぼるほど 時間が みじかく なる。' + TW.bossEvery + 'かいごとに ボス(ワスレドン → ククドラ → トキクイ)、' + TW.nazoEvery + 'かいごとに なぞの へや。1回 まちがえたら おわり!</p>' +
+      '<div class="lb-best">' + (d.best ? '🏆 さいこう ' + d.best + 'かい　' : '') + '🔥 おうぎ ' + ogList().length + ' / 9</div>' + twOldRushHTML() +
       '<div class="lb-btns"><button id="twGoBtn">🗼 のぼる</button></div></div>';
     $lb('twGoBtn').addEventListener('click', twOpen);
   }
@@ -5678,7 +5696,9 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
     ov.className = 'lb-ov tw-team-ov';
     ov.innerHTML = '<h2>🗼 九九の とう</h2>' +
       '<div class="lb-rule">📝 1かい ' + TW.per + '問。ぜんぶ 正解で つぎの かいへ<br>⏰ 1かいは 1問 ' + twSec(TW.ms0) + '。のぼるごとに ' + twSec(TW.step) + ' みじかく なる(さいごは ' + twSec(TW.min) + ')<br>' +
-        '□ ' + TW.mushi[TW.mushi.length - 1][0] + 'かいから □の 九九も 出る<br>✖ 1回 まちがえたら おわり(時間ぎれも)</div>' +
+        '□ ' + TW.mushi[TW.mushi.length - 1][0] + 'かいから □の 九九も 出る<br>' +
+        '😈 ' + TW.bossEvery + 'かいごとに ボス(' + TW.boss.map(b => BX_NAME[b.k]).join(' → ') + ')。HPを けずりきって たおす<br>' +
+        '🧩 ' + TW.nazoEvery + 'かいごとに なぞの へや(時間なし。ぜんぶ 正解で 🛡️まもり +1)<br>✖ 1回 まちがえたら おわり(時間ぎれも)</div>' +
       '<p class="tw-pick-h">🔥 おうぎを つかう ぬしを <b>' + TW.team + 'ひき</b>まで えらぼう(おぼえた おうぎ ' + learned.length + ' / 9)</p>' +
       '<div class="tw-picks">' + g + '</div>' +
       '<div class="tw-info">' + (info || (learned.length ? 'ぬしを タッチすると、おうぎの ちからが わかるよ' : 'まだ おうぎを おぼえた ぬしは いないよ。🔒の ぬしを タッチすると、おぼえかたが わかるよ')) + '</div>' +
@@ -5712,10 +5732,14 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
     const k = twHasIn(S, 6) ? .5 : 1;   // こおりの いき
     return Math.max(TW.min, Math.round(TW.ms0 - TW.step * k * (f - 1))) + (twHasIn(S, 2) ? TW.plus : 0);   // かぜの あし
   }
+  // v3.34 かいの しゅるい:boss(10かいごと)・nazo(5かいごと)・n(ふつう)
+  const twKindOf = f => f % TW.bossEvery === 0 ? 'boss' : f % TW.nazoEvery === 0 ? 'nazo' : 'n';
+  const twBossOf = f => TW.boss[(f / TW.bossEvery - 1) % TW.boss.length];
+  const twBossFig = k => k === 'ws' ? wasureSVG() : ubBossImg(k);
+  function twMushiN(f){ for(const x of TW.mushi){ if(f >= x[0]) return x[1]; } return 0; }
   function twKinds(f){
-    let m = 0;
-    for(const x of TW.mushi){ if(f >= x[0]){ m = x[1]; break; } }
-    const r = []; for(let i=0; i<TW.per; i++) r.push(i < m ? 'm' : 'n');
+    const m = twMushiN(f), r = [];
+    for(let i=0; i<TW.per; i++) r.push(i < m ? 'm' : 'n');
     return shuffle(r);
   }
   function twLater(ms, fn){
@@ -5727,7 +5751,7 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
   function twFlash(kind){ const f = document.createElement('div'); f.className = 'lb-flash ' + kind; twScreen.appendChild(f); setTimeout(() => f.remove(), 750); }
   function twBegin(){
     const d = twLoad(); d.team = twSel.slice(); twStore(d);
-    TWX = {f:1, i:0, team:twSel.slice().sort((x, y) => x - y), w:0, t:0, g:0, mirror:false, blaze:true, turn:0, miss:[], recent:[]};
+    TWX = {f:1, i:0, team:twSel.slice().sort((x, y) => x - y), w:0, t:0, g:0, mirror:false, blaze:true, turn:0, miss:[], recent:[], beat:0, nzOk:0, nzN:0};
     if(twHas(1)) TWX.w = 1;
     if(twHas(3)) TWX.t = 1;
     if(twHas(9)) TWX.mirror = true;
@@ -5742,49 +5766,87 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
     const S = TWX, f = S.f, best = twLoad().best || 0;
     TWE.count.innerHTML = '🗼 九九の とう<small>さいこう ' + Math.max(best, f - 1) + 'かい</small>';
     TWE.floor.innerHTML = f + '<small>かい</small>';
-    TWE.dots.innerHTML = Array.from({length:TW.per}, (_, i) => '<i class="' + (i < S.i ? 'ok' : i === S.i ? 'now' : '') + '"></i>').join('');
-    TWE.ms.textContent = '⏰ 1問 ' + twSec(twMs(f));
+    if(S.kind === 'boss'){
+      const r = Math.max(0, S.boss.hp) / S.boss.max;
+      if(!TWE.dots.querySelector('.tw-bfig')) TWE.dots.innerHTML = '<div class="tw-bfig">' + twBossFig(S.boss.k) + '</div><div class="lb-hp tw-hp"><b></b><span></span></div>';
+      const hp = TWE.dots.querySelector('.tw-hp');
+      hp.className = 'lb-hp tw-hp' + (r <= .3 ? ' low' : r <= .6 ? ' mid' : '');
+      hp.querySelector('b').style.width = (r * 100) + '%';
+      hp.querySelector('span').textContent = BX_NAME[S.boss.k] + ' HP ' + Math.max(0, S.boss.hp) + ' / ' + S.boss.max;
+    } else {
+      const n = S.kind === 'nazo' ? S.nz.qs.length : TW.per, done = S.kind === 'nazo' ? S.nz.i : S.i;
+      TWE.dots.innerHTML = (S.kind === 'nazo' ? '<b class="tw-nzi">🧩</b>' : '') +
+        Array.from({length:n}, (_, i) => '<i class="' + (i < done ? 'ok' : i === done ? 'now' : '') + '"></i>').join('');
+    }
+    TWE.ms.textContent = S.kind === 'nazo' ? '🧩 なぞの へや(時間なし)' : '⏰ 1問 ' + twSec(twMs(f));
     let t = '';
-    for(let k = f + 2; k >= Math.max(1, f - 2); k--) t += '<span class="' + (k === f ? 'now' : k < f ? 'done' : '') + '">' + k + '</span>';
+    for(let k = f + 2; k >= Math.max(1, f - 2); k--){
+      const kk = twKindOf(k);
+      t += '<span class="' + (k === f ? 'now' : k < f ? 'done' : '') + '">' + (kk === 'boss' ? BX_ICON[twBossOf(k).k] : kk === 'nazo' ? '🧩' : '') + k + '</span>';
+    }
     TWE.tower.innerHTML = t;
     const g = [];
     if(S.w) g.push('🍃');
     if(S.t) g.push('💧');
-    for(let i=0; i<S.g; i++) g.push('☀️');
+    for(let i=0; i<S.g; i++) g.push('🛡️');
     if(S.mirror) g.push('💠');
     TWE.guard.innerHTML = g.length ? g.join('') + '<small>まもり</small>' : '<small>まもり なし</small>';
     [...TWE.team.children].forEach(c => { const a = +c.dataset.a;
       c.classList.toggle('used', (a === 1 && !S.w) || (a === 3 && !S.t) || (a === 9 && !S.mirror)); });
     twScreen.style.setProperty('--twh', String(Math.max(-20, 230 - Math.min(f, 40) * 6)));   // のぼるほど 空の 色が かわる
+    twScreen.classList.toggle('tw-bossf', S.kind === 'boss');
+    TWE.dots.classList.toggle('boss', S.kind === 'boss');
   }
   function twFloorStart(first){
-    TWX.i = 0; TWX.kinds = twKinds(TWX.f); TWX.blaze = true;
+    const f = TWX.f, kind = twKindOf(f);
+    TWX.kind = kind; TWX.i = 0; TWX.blaze = true;
+    TWX.kinds = kind === 'n' ? twKinds(f) : null;
+    TWX.nz = kind === 'nazo' ? {i:0, ok:0, qs:nzMake()} : null;
+    if(kind === 'boss'){ const b = twBossOf(f); TWX.boss = {k:b.k, hp:b.hp, max:b.hp}; } else TWX.boss = null;
+    TWE.dots.innerHTML = '';
     twRender(); twHideQ(true);
-    TWE.who.innerHTML = ''; TWE.tag.textContent = ''; TWE.qtext.textContent = '';
+    TWE.who.innerHTML = ''; TWE.tag.textContent = ''; TWE.qtext.className = 'lb-qtext'; TWE.qtext.textContent = '';
     TWE.fx.innerHTML = '';
-    TWE.msg.innerHTML = '<div class="lb-label big">🗼 ' + TWX.f + 'かい</div><div class="lb-sub">1問 ' + twSec(twMs(TWX.f)) +
-      (TWX.kinds.indexOf('m') !== -1 ? '　□の 九九も 出るよ' : '') + '</div>';
-    twLater(first ? 1400 : 1000, twNext);
+    let sub;
+    if(kind === 'boss') sub = '<div class="lb-label big">' + BX_ICON[TWX.boss.k] + ' ' + f + 'かい ' + BX_NAME[TWX.boss.k] + 'が まちぶせ!</div>' +
+      '<div class="lb-sub">HPを けずりきって たおそう(1問 ' + twSec(twMs(f)) + ')' + (TWX.boss.k === 'kd' ? '<br>まちがえた ことの ある 式を ねらって くる' : TWX.boss.k === 'tk' ? '<br>□の 九九を たくさん 出して くる' : '') + '</div>';
+    else if(kind === 'nazo') sub = '<div class="lb-label big">🧩 ' + f + 'かい なぞの へや</div><div class="lb-sub">九九の ひょうの きまりの なぞ 3問。時間は ないよ<br>まちがえても おわらない。ぜんぶ 正解で 🛡️まもり +1</div>';
+    else sub = '<div class="lb-label big">🗼 ' + f + 'かい</div><div class="lb-sub">1問 ' + twSec(twMs(f)) + (twMushiN(f) ? '　□の 九九も 出るよ' : '') + '</div>';
+    TWE.msg.innerHTML = sub;
+    twLater(first ? 1400 : kind === 'n' ? 1000 : 1800, twNext);
   }
-  function twPickAB(){
-    const all = [];
-    for(let a=1; a<=9; a++) for(let b=1; b<=9; b++) if(TWX.recent.indexOf(cardKey(a, b)) === -1) all.push({a:a, b:b});
-    const x = all[Math.floor(Math.random() * all.length)];
+  function twPickAB(weak){
+    const z = weak ? loadZukan() : null, all = [];
+    for(let a=1; a<=9; a++) for(let b=1; b<=9; b++) if(TWX.recent.indexOf(cardKey(a, b)) === -1) all.push({a:a, b:b, m:z ? (getCard(z, a, b).m || 0) : 0});
+    let x = all[Math.floor(Math.random() * all.length)];
+    if(weak && Math.random() < UBC.weak){   // ククドラ:まちがえた 回数が 多い 式を ねらう
+      const w = all.filter(e => e.m > 0).sort((p, q) => q.m - p.m).slice(0, 15);
+      if(w.length){ let r = Math.random() * w.reduce((s, e) => s + e.m, 0); x = w.find(e => (r -= e.m) <= 0) || w[0]; }
+    }
     TWX.recent.push(cardKey(x.a, x.b)); if(TWX.recent.length > 8) TWX.recent.shift();
     return x;
   }
   function twNext(){
     if(!TWX) return;
     TWE.fx.innerHTML = ''; TWE.msg.innerHTML = '';
-    const x = twPickAB(), p = x.a * x.b;
-    twCur = TWX.kinds[TWX.i] === 'm' ? {t:Math.random() < .5 ? 'mL' : 'mR', a:x.a, b:x.b, p:p} : {t:'n', a:x.a, b:x.b, p:p};
+    if(TWX.kind === 'nazo'){
+      if(TWX.nz.i >= TWX.nz.qs.length){ twNazoEnd(); return; }
+      twCur = TWX.nz.qs[TWX.nz.i]; twShowNazo(); return;
+    }
+    let mushi;
+    if(TWX.kind === 'boss') mushi = Math.random() < (TWX.boss.k === 'tk' ? .5 : TWX.boss.k === 'kd' ? 0 : .2);
+    else mushi = TWX.kinds[TWX.i] === 'm';
+    const x = twPickAB(TWX.kind === 'boss' && TWX.boss.k === 'kd'), p = x.a * x.b;
+    twCur = mushi ? {t:Math.random() < .5 ? 'mL' : 'mR', a:x.a, b:x.b, p:p} : {t:'n', a:x.a, b:x.b, p:p};
     twShowQ();
   }
   function twShowQ(){
     const q = twCur, ans = ubQAns(q);
     twRender();
     TWE.who.innerHTML = shinImg(q.a);
-    TWE.tag.className = 'lb-tag'; TWE.tag.textContent = TWX.f + 'かい　' + (TWX.i + 1) + ' / ' + TW.per + '問';
+    TWE.tag.className = 'lb-tag';
+    TWE.tag.textContent = TWX.kind === 'boss' ? TWX.f + 'かい　' + BX_NAME[TWX.boss.k] + 'と たたかう' : TWX.f + 'かい　' + (TWX.i + 1) + ' / ' + TW.per + '問';
+    TWE.qtext.className = 'lb-qtext';
     TWE.qtext.textContent = ubEqText(q);
     let opts = q.t === 'n' ? makeChoices(ans) : ubDigitChoices(ans);
     if(twHas(7)) opts.splice(opts.findIndex(v => v !== ans), 1);   // ほしの みとおし
@@ -5799,6 +5861,46 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
     twHideQ(false); twBusy = false;
     twLimit = twMs(TWX.f);
     twStartTimer();
+  }
+  // なぞの へや(ボスラッシュの「九九の ひょうの なぞ」と 同じ 問題。時間なし)
+  function twShowNazo(){
+    const q = twCur;
+    twRender();
+    TWE.who.innerHTML = '<span class="ub-qi">🧩</span>';
+    TWE.tag.className = 'lb-tag'; TWE.tag.textContent = '九九の ひょうの なぞ ' + (TWX.nz.i + 1) + ' / ' + TWX.nz.qs.length;
+    TWE.qtext.className = 'lb-qtext bx-long'; TWE.qtext.innerHTML = q.q;
+    TWE.choices.className = 'choices bx-txt'; TWE.choices.innerHTML = '';
+    q.opts.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'choice-btn'; b.textContent = o;
+      b.addEventListener('click', () => twNazoAns(o, b));
+      TWE.choices.appendChild(b);
+    });
+    TWE.choices.classList.remove('off'); TWE.timer.classList.add('off');
+    twBusy = false;
+  }
+  function twNazoAns(o, btn){
+    if(twBusy || twPaused || !TWX || !twCur) return;
+    twBusy = true;
+    const q = twCur, ok = o === q.ans;
+    TWE.choices.querySelectorAll('.choice-btn').forEach(x => { x.disabled = true; if(x.textContent === q.ans) x.classList.add('correct'); });
+    if(!ok) btn.classList.add('wrong');
+    TWX.nz.i++; TWX.nzN++;
+    if(ok){ TWX.nz.ok++; TWX.nzOk++; }
+    setTimeout(() => {
+      if(!TWX) return;
+      const ov = TWE.ov;
+      ov.className = 'lb-ov';
+      ov.innerHTML = (ok ? '<h2>⭕ せいかい!</h2>' : '<h2>✖ おしい!</h2><p>答えは <b>' + q.ans + '</b></p>') +
+        '<div class="bx-exp">' + q.exp + '</div>' + nzTable(q.cells) + '<button class="big-btn" id="twNzBtn">つぎへ ▶</button>';
+      $lb('twNzBtn').addEventListener('click', () => { ov.className = 'lb-ov hidden'; ov.innerHTML = ''; twNext(); });
+    }, 500);
+  }
+  function twNazoEnd(){
+    const all = TWX.nz.ok === TWX.nz.qs.length;
+    if(all) TWX.g++;
+    twFloorClear(all ? '<div class="lb-sub">🧩 ぜんぶ 正解! 🛡️まもりが 1つ ふえた!</div>'
+      : '<div class="lb-sub">🧩 ' + TWX.nz.ok + ' / ' + TWX.nz.qs.length + ' 問 正解</div>');
   }
   function twStartTimer(){
     twStopTimer();
@@ -5816,6 +5918,7 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
     TWE.fx.innerHTML = '<div class="lb-mon ub-mon tw-save" style="--ox:0px">' + shinImg(a) + '</div>';
     twFlash('white');
   }
+  function twBossFx(cls){ const el = TWE.dots.querySelector('.tw-bfig'); if(!el) return; el.classList.remove('hit', 'atk', 'down'); void el.offsetWidth; el.classList.add(cls); }
   // ok:正解 / timeout:時間ぎれ
   function twJudge(ok, timeout, btn){
     if(twBusy || !TWX || !twCur) return;
@@ -5828,23 +5931,32 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
     TWE.timer.classList.add('off');
     if(ok){
       if(used > TW.quick) TWX.blaze = false;
+      if(TWX.kind === 'boss'){
+        TWX.boss.hp = Math.max(0, TWX.boss.hp - TW.atk);
+        twRender(); twBossFx('hit');
+        TWE.fx.innerHTML = '<i class="tw-dmg">' + LB_FX[q.a - 1] + ' ' + TW.atk + '</i>';
+        if(TWX.boss.hp <= 0){ TWX.beat++; twLater(450, () => twFloorClear('<div class="lb-sub">' + BX_ICON[TWX.boss.k] + ' ' + BX_NAME[TWX.boss.k] + 'を たおした!</div>')); }
+        else twLater(320, twNext);
+        return;
+      }
       TWX.i++; twRender();
-      if(TWX.i >= TW.per) twLater(350, twFloorClear); else twLater(280, twNext);
+      if(TWX.i >= TW.per) twLater(350, () => twFloorClear('')); else twLater(280, twNext);
       return;
     }
     TWX.miss.push(q.a + '×' + q.b + '=' + q.p);
     TWX.blaze = false;
-    // まもる じゅん:いのちの め(まちがい)・みずの ころも(時間ぎれ) → たいようの まもり → ほうせきの かがみ
+    if(TWX.kind === 'boss') twBossFx('atk');
+    // まもる じゅん:いのちの め(まちがい)・みずの ころも(時間ぎれ) → まもり(たいようの めぐみ・なぞの へや) → ほうせきの かがみ
     let save = 0;
     if(!timeout && TWX.w > 0){ TWX.w--; save = 1; }
     else if(timeout && TWX.t > 0){ TWX.t--; save = 3; }
-    else if(TWX.g > 0){ TWX.g--; save = 8; }
+    else if(TWX.g > 0){ TWX.g--; save = -1; }
     twRender(); twShake();
     const head = '<div class="lb-label dark">' + (timeout ? '⏰ 時間ぎれ!' : '✖ ざんねん!') + '</div>' +
       '<div class="tw-ans">' + q.a + ' × ' + q.b + ' = <b>' + q.p + '</b></div>';
     if(save){
-      twSaveFx(save);
-      TWE.msg.innerHTML = head + '<div class="lb-sub">🔥 ' + shinName(save) + 'の「' + OG[save - 1].n + '」が まもった!</div>';
+      if(save > 0) twSaveFx(save); else twFlash('white');
+      TWE.msg.innerHTML = head + '<div class="lb-sub">' + (save > 0 ? '🔥 ' + shinName(save) + 'の「' + OG[save - 1].n + '」が まもった!' : '🛡️ まもりが ふせいだ!') + '</div>';
       twLater(1900, twNext);
       return;
     }
@@ -5858,52 +5970,59 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
     TWE.msg.innerHTML = head + '<div class="lb-sub">' + TWX.f + 'かいで おわり…</div>';
     twLater(2100, () => twEnd(false));
   }
-  function twFloorClear(){
-    const before = TWX.f - 1, blaze = twHas(5) && TWX.blaze;
+  function twFloorClear(head){
+    const before = TWX.f - 1, blaze = twHas(5) && TWX.blaze && TWX.kind !== 'nazo' && twKindOf(TWX.f + 1) === 'n';
+    // とっしん:つぎの かいが ふつうの かいの ときだけ とばす(ボスの かい・なぞの へやは とばさない)
     TWX.f += blaze ? 2 : 1;
     const cleared = TWX.f - 1;
-    let note = '';
+    let note = head || '';
     if(blaze) note += '<div class="lb-sub">🔥「' + OG[4].n + '」! ' + (before + 2) + 'かいを とばした!</div>';
     if(twHas(8)){
       const add = Math.floor(cleared / TW.sun) - Math.floor(before / TW.sun);
-      if(add > 0){ TWX.g += add; note += '<div class="lb-sub">☀️「' + OG[7].n + '」 まもりが ' + add + 'つ ふえた!</div>'; }
+      if(add > 0){ TWX.g += add; note += '<div class="lb-sub">☀️「' + OG[7].n + '」 🛡️まもりが ' + add + 'つ ふえた!</div>'; }
     }
+    if(TWX.kind === 'boss') twBossFx('down');
     twRender(); twHideQ(true); twFlash('rainbow');
     TWE.msg.innerHTML = '<div class="lb-label big">🗼 ' + (before + 1) + 'かい とうは!</div>' + note;
-    twLater(note ? 1600 : 1100, () => twFloorStart(false));
+    twLater(note ? 1700 : 1100, () => twFloorStart(false));
   }
   function twEnd(quit){
     twStopTimer(); ++twTok;
     const S = TWX; TWX = null; twCur = null; twPaused = false; twWaitFn = null;
+    TWE.ov.className = 'lb-ov hidden'; TWE.ov.innerHTML = '';
     const cleared = S.f - 1, d = twLoad(), prev = d.best || 0, isNew = cleared > prev;
     if(isNew){ d.best = cleared; d.date = todayKey(); }
     d.play = (d.play || 0) + 1;
+    d.beat = (d.beat || 0) + S.beat;
     twStore(d);
     stopwatchEl.textContent = '🗼';
     resultBestBox.style.display = 'none';
     resultEmoji.textContent = '🗼';
     resultTitle.className = 'result-title ' + (isNew ? 'clear' : 'fail');
     resultTitle.textContent = cleared ? cleared + 'かいまで のぼった!' : 'もう一度 のぼろう!';
+    const lostTo = !quit && S.kind === 'boss' ? S.boss.k : null;
     resultBody.innerHTML = '<p style="color:#a87a4a;font-weight:bold;margin:0 0 4px;">🗼 九九の とう</p>' +
       (S.team.length ? '<div class="tw-rteam">' + S.team.map(a => '<span>' + shinImg(a) + '<b>' + OG[a - 1].n + '</b></span>').join('') + '</div>' : '') +
       (isNew ? '<div class="new-record-badge">🏅 ' + (prev ? 'さいこう きろく こうしん!' : 'はじめての きろく!') + '</div>' : '') +
+      (lostTo ? '<p>' + S.f + 'かいで <b>' + BX_NAME[lostTo] + '</b>に まけた…</p>' : '') +
       '<div class="lb-stats"><span>🗼 のぼった かい<b>' + cleared + 'かい</b></span><span>🏆 さいこう<b>' + d.best + 'かい</b></span>' +
-      '<span>📝 こたえた 問題<b>' + S.turn + '問</b></span><span>⏰ さいごの かいの 時間<b>1問 ' + twSec(twMs(S.f, S)) + '</b></span></div>' +
+      '<span>⚔️ たおした ボス<b>' + S.beat + 'たい</b></span><span>⏰ さいごの かいの 時間<b>1問 ' + twSec(twMs(S.f, S)) + '</b></span>' +
+      (S.nzN ? '<span>🧩 なぞ 正解<b>' + S.nzOk + ' / ' + S.nzN + '</b></span>' : '') + '<span>📝 こたえた 問題<b>' + S.turn + '問</b></span></div>' +
       (S.miss.length ? '<div class="lb-grow">💡 まちがえた 式:<b>' + [...new Set(S.miss)].join('、') + '</b><br>れんしゅう して、また のぼろう</div>'
         : quit ? '<p>とちゅうで おりたよ。また のぼろう!</p>' : '') +
       cardEventsHtml();
     retryBtn.classList.remove('hidden');
     showScreen(resultScreen);
   }
-  // ひとやすみ:問題を 見てから やすんだら、その かいの 1問目から(やすんで 考える ことが できないように)
+  // ひとやすみ:問題を 見てから やすんだら、その かいの 1問目から(やすんで 考える ことが できないように)。なぞの へやは 時間が ないので そのまま
   TWE.quit.addEventListener('click', () => {
     if(!TWX || TWE.quit.classList.contains('off') || twPaused) return;
     twPaused = true; twStopTimer();
-    const asked = !twBusy && !!twCur;
+    const asked = !twBusy && !!twCur && TWX.kind !== 'nazo';
     if(asked) twBusy = true;
     TWE.conf.className = 'lb-ov';
     TWE.conf.innerHTML = '<h2>⏸ ひとやすみ</h2><p>ここで おわると、きろくは <b>' + (TWX.f - 1) + 'かい</b> だよ。</p>' +
-      (asked ? '<p style="font-size:.88em">つづけると、' + TWX.f + 'かいの 1問目から やりなおし</p>' : '') +
+      (asked ? '<p style="font-size:.88em">つづけると、' + TWX.f + 'かいの ' + (TWX.kind === 'boss' ? 'ボスと さいしょから' : '1問目から') + ' やりなおし</p>' : '') +
       '<button class="big-btn" id="twResumeBtn">▶ つづける</button><button class="secondary-btn" id="twExitBtn">🏁 ここで おわる</button>';
     $lb('twResumeBtn').addEventListener('click', () => {
       TWE.conf.className = 'lb-ov hidden'; TWE.conf.innerHTML = ''; twPaused = false;

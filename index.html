@@ -1504,7 +1504,7 @@
   <div class="header">
     <div class="title-row">
       <h1>🐱 九九チャレンジ</h1>
-      <span class="version-badge">v3.29</span>
+      <span class="version-badge">v3.30</span>
     </div>
     <div class="stopwatch" id="stopwatch">0.0秒</div>
   </div>
@@ -1520,7 +1520,7 @@
       <!-- 図鑑の表紙 -->
       <!-- モンスターの せかい（9つの すみか） -->
       <div class="world">
-        <div class="world-title"><small>81ぴきの モンスターを あつめて そだてよう</small>九九チャレンジ<span class="version-badge" id="verBadge">v3.29</span></div>
+        <div class="world-title"><small>81ぴきの モンスターを あつめて そだてよう</small>九九チャレンジ<span class="version-badge" id="verBadge">v3.30</span></div>
         <div class="world-count" id="coverCount"></div>
         <div class="world-map" id="worldMap"></div>
         <p class="world-hint">すみかを タッチすると 図鑑が ひらくよ</p>
@@ -3502,6 +3502,15 @@
   }
   function lbSaveState(){ const d = lbLoad(); d.save = LB; lbStore(d); }
   function lbClearSave(){ const d = lbLoad(); delete d.save; lbStore(d); }
+  // v3.30 問題を 見てから やすんでも とくを しない:その 問題は あとに まわし、つかった 時間は きろくに 入れる
+  // (ひとやすみ → つづける/メニュー → つづきから/とちゅうで とじた とき)
+  function lbDefer(used){
+    const p = LB && LB.peek; if(!p) return;
+    delete LB.peek;
+    LB.time += Math.min(LB_MS, Math.max(0, used));
+    if(p.rev){ const r = LB.rev.find(x => x.k === p.k); if(r) r.due = LB.turn + 5 + Math.floor(Math.random() * 4); }   // 5〜8問 あと
+    else { const i = LB.main.indexOf(p.k); if(i >= 0){ LB.main.splice(i, 1); LB.main.push(p.k); } }                // この しゅうの さいごへ
+  }
   function lbSolvedIn(a){ let n = 0; for(let b=1; b<=9; b++) if(LB.solved.indexOf(cardKey(a, b)) !== -1) n++; return n; }
   function lbAtkOf(k){ return LB_ATK[lbCard(k).lv] || LB_ATK[1]; }
   function lbDanAtk(a){ let s = 0; for(let b=1; b<=9; b++) s += lbAtkOf(cardKey(a, b)); return s; }
@@ -3549,6 +3558,7 @@
   function lbStart(resume){
     const d = lbLoad();
     LB = resume && d.save && Array.isArray(d.save.main) ? lbFix(d.save) : lbNew();
+    if(resume){ lbDefer(LB_MS); lbSaveState(); }   // v3.30 問題を 見たまま とじていたら、その 問題は あとに まわす(時間は 5びょう つかった ことに)
     currentMode = {type:'lastboss'};
     runEvents = [];
     lbStopTimer(); clearTimeout(lbFxTimer); lbFxEnd = null; lbSealWait = false;
@@ -3714,6 +3724,7 @@
     lbHideQ(false);
     lbBusy = false;
     lbShownAt = Date.now();
+    LB.peek = {k:lbCur.k, rev:lbCur.rev}; lbSaveState();   // v3.30 見せた 問題を おぼえておく
     lbStartTimer();
   }
   function lbStartTimer(){
@@ -3732,7 +3743,7 @@
   // sel:えらんだ 答え(null は 時間ぎれ)
   function lbAnswer(sel, btn){
     if(lbBusy || !lbCur || !LB || lbPaused) return;
-    lbBusy = true; lbStopTimer();
+    lbBusy = true; lbStopTimer(); delete LB.peek;
     const k = lbCur.k, rev = lbCur.rev, ab = lbKa(k), a = ab[0], ans = a * ab[1];
     const timeout = sel === null, ok = sel === ans;
     const took = Date.now() - lbShownAt;
@@ -3948,12 +3959,13 @@
   LBE.quit.addEventListener('click', () => {
     if(!LB || LBE.quit.classList.contains('off')) return;
     lbPaused = true; lbStopTimer();
+    if(!lbBusy && lbCur){ lbDefer(Date.now() - lbShownAt); lbSaveState(); }   // v3.30 つづけると べつの 問題に なる
     LBE.confirm.innerHTML = '<h2>⏸ ひとやすみ</h2>' + lbStripHTML(LB.rec) + '<p>🔒 ふういんの 力 <b>' + LB.rec.length + '</b> / 9</p><p>ここで やめても、メニューの<br>「▶ つづきから」で つづきが できるよ。</p>' +
       '<button class="big-btn" id="lbResumeBtn">▶ つづける</button><button class="secondary-btn" id="lbExitBtn">🏠 メニューへ もどる</button>';
     LBE.confirm.classList.remove('hidden');
     $lb('lbResumeBtn').addEventListener('click', () => {
       LBE.confirm.classList.add('hidden'); lbPaused = false;
-      if(lbWaiting || !lbBusy){ lbWaiting = false; lbNext(); }   // 答える まえなら おなじ 問題を 出しなおす
+      if(lbWaiting || !lbBusy){ lbWaiting = false; lbNext(); }   // v3.30 答える まえなら べつの 問題に(見た 問題は あとで)
     });
     $lb('lbExitBtn').addEventListener('click', () => {
       LBE.confirm.classList.add('hidden');

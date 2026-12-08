@@ -1561,7 +1561,7 @@
   <div class="header">
     <div class="title-row">
       <h1>🐱 九九チャレンジ</h1>
-      <span class="version-badge">v3.31</span>
+      <span class="version-badge">v3.32</span>
     </div>
     <div class="stopwatch" id="stopwatch">0.0秒</div>
   </div>
@@ -1577,7 +1577,7 @@
       <!-- 図鑑の表紙 -->
       <!-- モンスターの せかい（9つの すみか） -->
       <div class="world">
-        <div class="world-title"><small>81ぴきの モンスターを あつめて そだてよう</small>九九チャレンジ<span class="version-badge" id="verBadge">v3.31</span></div>
+        <div class="world-title"><small>81ぴきの モンスターを あつめて そだてよう</small>九九チャレンジ<span class="version-badge" id="verBadge">v3.32</span></div>
         <div class="world-count" id="coverCount"></div>
         <div class="world-map" id="worldMap"></div>
         <p class="world-hint">すみかを タッチすると 図鑑が ひらくよ</p>
@@ -2539,11 +2539,27 @@
     return nige.concat(fillers, shuffle(nige));
   }
 
+  // v3.32 ランダム10問・3びょう チャレンジは、きょう そだてられる モンスターを 10問のうち 最大5問 えらぶ
+  //   そだてられる = もっていて(にげていない)・この モードで つぎの すがたに なれる・すすんだ日が きのう いぜん
+  //   (ランダム10問 → しんか→かがやき、3びょう チャレンジ → かがやき→でんせつ)
+  //   のこりは それいがいから ランダム。さいごに ぜんぶ まぜる(同じ式は 1回に 1どだけ)
+  const GROW_SLOTS = 5;
+  function pickGrowQuestions(mode){
+    const sm = stageMode(mode), z = loadZukan(), today = todayKey();
+    const grow = [], rest = [];
+    randomProblems.forEach(q => {
+      const c = getCard(z, q.a, q.b);
+      const ok = c.st === 'got' && canGrow(q.a, q.b, lvOf(c), sm, true) && (c.d || '') < today;
+      (ok ? grow : rest).push(q);
+    });
+    const pick = shuffle(grow).slice(0, GROW_SLOTS);
+    const fill = shuffle(rest).slice(0, RANDOM_TOTAL - pick.length);
+    return shuffle(pick.concat(fill));
+  }
+
   function pickQuestions(mode){
     if(mode.type === 'catch') return pickCatchQuestions();
-    if(mode.type === 'random'){
-      return shuffle(randomProblems).slice(0, RANDOM_TOTAL);
-    }
+    if(mode.type === 'random') return pickGrowQuestions(mode);
     const dan = mode.dan;
     let list = [];
     for(let b=1; b<=9; b++){

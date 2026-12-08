@@ -1497,6 +1497,63 @@
   .shin-res button{display:block;margin:8px auto 0;font:inherit;font-weight:900;font-size:1.1em;border:none;border-radius:22px;padding:10px 22px;cursor:pointer;background:#ff6b9a;color:#fff;box-shadow:0 3px 0 #c2255c}
   @media (prefers-reduced-motion: reduce){#ubScreen.shake,.ub-eg .ub-ec,.shin-res{animation:none}}
   @media (prefers-reduced-motion: reduce){#lbScreen.shake,.lb-flash,.wsd .wsd-q text,.lb-parade .pr i{animation:none}}
+  /* ===== v3.31 ワスレドンの ふっかつ・ボスラッシュ ===== */
+  .rv-box{background:linear-gradient(135deg,#2a1f52,#46246b)}
+  .rv-box.open{box-shadow:0 0 0 2px #ff8cc6,0 0 16px rgba(255,140,198,.65),0 3px 0 #0b0e24;animation:rvPulse 2.4s ease-in-out infinite}
+  @keyframes rvPulse{50%{box-shadow:0 0 0 2px #ff8cc6,0 0 24px rgba(255,140,198,.9),0 3px 0 #0b0e24}}
+  .rv-box.sleep{background:linear-gradient(135deg,#232046,#2e2a55)}
+  .rv-box.sleep .lb-fig svg{filter:grayscale(.7) brightness(.7)}
+  .rv-box .rv-fig{position:relative}
+  .rv-box .rv-z{position:absolute;right:-2px;top:-4px;font-style:normal;font-size:1.3em}
+  .rush-box{background:linear-gradient(135deg,#3a0f1c,#14304f)}
+  .rush-box.open{box-shadow:0 0 0 2px #ffd43b,0 3px 0 #0b0e24}
+  .rush-box .rush-fig{position:relative;width:96px}
+  .rush-box .rush-fig span{position:absolute;width:56px;height:56px}
+  .rush-box .rush-fig svg{width:100%;height:100%}
+  .rush-box .rush-fig .r1{left:0;top:0}.rush-box .rush-fig .r2{right:0;top:6px}.rush-box .rush-fig .r3{left:20px;bottom:-2px;width:60px;height:50px}
+  @media (prefers-reduced-motion: reduce){.rv-box.open{animation:none}}
+  #bxScreen{margin:-20px;padding:12px 14px 16px;border-radius:24px;color:#fff;position:relative;overflow:hidden;min-height:660px;
+    background:radial-gradient(circle at 50% 22%,#4b3a8a 0,transparent 60%),linear-gradient(#1b1640,#2a2160 60%,#1b1640);
+    -webkit-user-select:none;user-select:none;touch-action:manipulation}
+  #bxScreen.bx-rv{background:radial-gradient(circle at 50% 22%,#6b2f7a 0,transparent 60%),linear-gradient(#24123a,#3a1a52 60%,#1b1030)}
+  #bxScreen.bx-kd{background:radial-gradient(circle at 50% 20%,#7a2a22 0,transparent 62%),linear-gradient(#2a0d12,#3a1418 55%,#14080c)}
+  #bxScreen.bx-tk{background:radial-gradient(circle at 50% 28%,#1f5a8a 0,transparent 62%),linear-gradient(#0b1530,#13244a 55%,#070d1f)}
+  #bxScreen.bx-nazo{background:radial-gradient(circle at 50% 22%,#2f6b5a 0,transparent 62%),linear-gradient(#10302a,#1a4a3e 55%,#0b201c)}
+  #bxScreen.shake{animation:lbShake .45s}
+  #bxScreen .qtimer{margin:0 0 10px}
+  #bxScreen .qtimer.off,#bxScreen .choices.off{visibility:hidden}
+  #bxScreen .qtimer-bar i{transform-origin:left center}
+  .bx-stage{display:flex;align-items:center;justify-content:center;gap:3px;margin:4px 0 0;font-size:.95em}
+  .bx-stage:empty{display:none}
+  .bx-stage span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);opacity:.6}
+  .bx-stage span.done{background:#2f9e44;opacity:1;color:#fff;font-weight:900}
+  .bx-stage span.now{background:rgba(255,224,138,.35);box-shadow:0 0 0 2px #ffe08a;opacity:1;transform:scale(1.12)}
+  .bx-stage b{color:#c9c4ff;font-size:.9em}
+  .bx-ovstage{margin:6px 0;flex:none}
+  .bx-rstage{margin:6px 0}
+  .bx-rstage span{background:#eee;color:#555}
+  .bx-boss{width:180px;height:170px}
+  .bx-boss .bx-bimg{width:100%;height:100%}
+  .bx-boss .bx-nzfig{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:96px;filter:drop-shadow(0 0 16px rgba(140,233,154,.7))}
+  .bx-team{margin:6px 0 0}
+  .bx-team:empty{display:none}
+  .lb-qtext.bx-long{font-size:1.15em;letter-spacing:0;line-height:1.45}
+  .lb-qtext.bx-long b{color:#d6336c}
+  .choices.bx-txt .choice-btn{font-size:1.35em;padding:14px 4px}
+  .bx-exp{background:rgba(255,255,255,.95);color:#2a2160;border-radius:14px;padding:8px 12px;margin:8px 0 2px;line-height:1.7;font-weight:bold;max-width:340px}
+  .bx-exp b{color:#d6336c;font-size:1.1em}
+  .bx-tbl{display:grid;grid-template-columns:repeat(10,1fr);gap:1px;width:min(300px,86vw);margin:8px auto;font-size:.72em;font-weight:bold;background:#fff;border-radius:8px;padding:3px;flex:none}
+  .bx-tbl i{font-style:normal;color:#495057;text-align:center;padding:2px 0;border-radius:3px;line-height:1.5}
+  .bx-tbl i.h{background:#e7e3ff;color:#5b2fa8}
+  .bx-tbl i.c{color:#999}
+  .bx-tbl i.on{background:#ffd43b;color:#7a2a00;box-shadow:0 0 0 1.5px #e8590c}
+  .bx-ofig{width:min(200px,24vh);height:min(170px,20vh);flex:none;margin:4px auto}
+  .bx-ofig svg,.bx-ofig .ub-img{width:100%;height:100%;overflow:visible}
+  .bx-ofig.nz{width:auto;height:auto}
+  .bx-rfig{position:relative;width:130px;height:130px;margin:0 auto}
+  .bx-rfig svg{width:100%;height:100%}
+  .bx-rfig i{position:absolute;right:0;top:0;font-style:normal;font-size:1.8em}
+  .ub-rboss svg{width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -1504,7 +1561,7 @@
   <div class="header">
     <div class="title-row">
       <h1>🐱 九九チャレンジ</h1>
-      <span class="version-badge">v3.30</span>
+      <span class="version-badge">v3.31</span>
     </div>
     <div class="stopwatch" id="stopwatch">0.0秒</div>
   </div>
@@ -1520,13 +1577,15 @@
       <!-- 図鑑の表紙 -->
       <!-- モンスターの せかい（9つの すみか） -->
       <div class="world">
-        <div class="world-title"><small>81ぴきの モンスターを あつめて そだてよう</small>九九チャレンジ<span class="version-badge" id="verBadge">v3.30</span></div>
+        <div class="world-title"><small>81ぴきの モンスターを あつめて そだてよう</small>九九チャレンジ<span class="version-badge" id="verBadge">v3.31</span></div>
         <div class="world-count" id="coverCount"></div>
         <div class="world-map" id="worldMap"></div>
         <p class="world-hint">すみかを タッチすると 図鑑が ひらくよ</p>
         <div class="lb-box" id="lbBox"></div>
         <div class="lb-box shin-box hidden" id="shinBox"></div>
         <div class="lb-box ub-box hidden" id="ubBox"></div>
+        <div class="lb-box rv-box hidden" id="rvBox"></div>
+        <div class="lb-box rush-box hidden" id="rushBox"></div>
       </div>
       <p class="menu-note">1問でも間違えると終了になるよ。</p>
 
@@ -1668,6 +1727,28 @@
     <div class="choices" id="ubChoices"></div>
     <div class="ub-crack hidden" id="ubCrack"></div>
     <div class="lb-ov hidden" id="ubOv"></div>
+  </div>
+
+  <!-- v3.31 ワスレドンの ふっかつ・ボスラッシュ -->
+  <div class="screen" id="bxScreen">
+    <div class="lb-top">
+      <div class="lb-hearts" id="bxHearts"></div>
+      <div class="lb-count" id="bxCount"></div>
+      <button class="lb-quit" id="bxQuit">⏸ やすむ</button>
+    </div>
+    <div class="bx-stage" id="bxStage"></div>
+    <div class="lb-field">
+      <div class="lb-boss" id="bxBoss"></div>
+      <div class="lb-hp" id="bxHp"></div>
+      <div class="lb-fx" id="bxFx"></div>
+      <div class="lb-msg" id="bxMsg"></div>
+    </div>
+    <div class="ub-team bx-team" id="bxTeam"></div>
+    <div class="lb-q"><div class="lb-who" id="bxWho"></div><div class="lb-qm"><div class="lb-tag" id="bxTag"></div><div class="lb-qtext" id="bxQText"></div><div class="ub-found" id="bxFound"></div></div></div>
+    <div class="qtimer" id="bxTimer"><span class="qtimer-l">⏰</span><div class="qtimer-bar"><i id="bxTimerBar"></i></div></div>
+    <div class="choices" id="bxChoices"></div>
+    <div class="lb-ov hidden" id="bxOv"></div>
+    <div class="lb-ov hidden" id="bxConfirm"></div>
   </div>
 </div>
 
@@ -2381,6 +2462,9 @@
       // ワスレドン戦(81問チャレンジ)は たたかいの 中の けがだけ。にげない
       if(c.st === 'got' && sm !== 'up' && !(mode && (mode.type === 'lastboss' || mode.type === 'uraboss'))){ c.st = 'nige'; ev = 'nige'; }
     }
+    // v3.31 さいごに といた日(t)・さいごに まちがえた日(w)。ワスレドンの ふっかつで つかう
+    c.t = todayKey();
+    if(!isCorrect) c.w = c.t;
     z.cards[cardKey(a,b)] = c;
     // ボス判定(一度出たボスはずっと残る)
     if((ev === 'get' || ev === 'recover') && z.bosses.indexOf(a) === -1){
@@ -2675,10 +2759,10 @@
   }
 
   function showScreen(screen){
-    [startScreen, quizScreen, resultScreen, lbScreen, ubScreen].forEach(s => s.classList.remove('active'));
+    [startScreen, quizScreen, resultScreen, lbScreen, ubScreen, bxScreen].forEach(s => s.classList.remove('active'));
     screen.classList.add('active');
     appEl.classList.toggle('menu', screen === startScreen);
-    appEl.classList.toggle('battle', screen === lbScreen || screen === ubScreen);
+    appEl.classList.toggle('battle', screen === lbScreen || screen === ubScreen || screen === bxScreen);
     if(screen !== quizScreen) ghostRow.classList.add('hidden');
     if(screen === resultScreen) shinResultBox();                 // v3.21 段ごとの しんの すがた
     if(screen === startScreen) setTimeout(shinAuto, 350);
@@ -3087,6 +3171,7 @@
     renderLbBox();
     renderShinBox();
     renderUbBox();
+    renderBxBoxes();
     renderDanBestPreview();
     renderZukan();
   }
@@ -3190,6 +3275,7 @@
 
   function startQuiz(mode){
     if(mode.type === 'lastboss'){ lbStart(false); return; }
+    if(mode.type === 'uraboss' && mode.sub){ bxStart(mode.sub); return; }   // v3.31 ふっかつ・ボスラッシュ
     if(mode.type === 'uraboss'){ ubStart(); return; }
     stopQTimer();
     qTimerEl.classList.add('hidden');
@@ -4710,7 +4796,9 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
     const newBest = !b.time || S.time < b.time;
     if(newBest) b.time = S.time;
     if(!b.date) b.date = todayKey();
-    d.best = b; delete d.p2; ubStore(d);
+    d.best = b; delete d.p2;
+    d.rv = d.rv || {}; if(!d.rv.base) d.rv.base = todayKey();   // v3.31 ここから 3日で ワスレドンが ふっかつ
+    ubStore(d);
     resultBestBox.style.display = 'none';
     resultEmoji.textContent = '🐉';
     resultTitle.textContent = 'うらボスを たおした!';
@@ -4768,6 +4856,589 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
     });
   });
 
+  // ===== v3.31 ワスレドンの ふっかつ・ボスラッシュ(トキクイを たおした あとの やりこみ) =====
+  // データは kuku_uraboss_v1 の rv・rush に のこす
+  //   rv  :{base:"YYYY-MM-DD"(はじめて トキクイを たおした日), last:"YYYY-MM-DD"(さいごに おいはらった日), win:回数}
+  //   rush:{clear:回数, time:ミリ秒(こたえた 時間の ベスト), date:"YYYY-MM-DD", far:いちばん すすんだ ステージ(0〜5)}
+  const RV = {days:3, n:10, hearts:3, ms:5000, weak:4, again:3};
+  //   days:おいはらって この日数 たつと ふっかつ / n:正解 この数で おいはらう / weak:まちがえた 式を いれる 数 / again:まちがえた 式を ○問 あとに もう一度
+  const RUSH = {hearts:3, atk:6, ms:5000, fastMs:3000, stages:[
+    {k:'ws', hp:60}, {k:'nazo'}, {k:'kd', hp:60}, {k:'nazo'}, {k:'tk', hp:84}]};
+  //   ワスレドン・ククドラは やく10問、トキクイは やく10問(答えから式は 6×答えの数)。なぞは 3問ずつ。ぜんぶで やく36問
+  const BX_NAME = {ws:'ワスレドン', kd:'ククドラ', tk:'トキクイ', nazo:'九九の ひょうの なぞ'};
+  const BX_ICON = {ws:'😈', kd:'🐉', tk:'⏳', nazo:'🧩'};
+  const bxScreen = $lb('bxScreen'), rvBox = $lb('rvBox'), rushBox = $lb('rushBox');
+  const BXE = {hearts:$lb('bxHearts'), count:$lb('bxCount'), quit:$lb('bxQuit'), boss:$lb('bxBoss'), hp:$lb('bxHp'), fx:$lb('bxFx'), msg:$lb('bxMsg'),
+    stage:$lb('bxStage'), team:$lb('bxTeam'), who:$lb('bxWho'), tag:$lb('bxTag'), qtext:$lb('bxQText'), found:$lb('bxFound'),
+    timer:$lb('bxTimer'), bar:$lb('bxTimerBar'), choices:$lb('bxChoices'), ov:$lb('bxOv'), conf:$lb('bxConfirm')};
+  const bxRnd = n => Math.floor(Math.random() * n);
+  const bxUnlocked = () => !!(ubLoad().best || {}).clear;   // トキクイを たおした ことが ある
+  function bxDay(s){ const m = String(s || '').split('-').map(Number); return m.length === 3 && !m.some(isNaN) ? Date.UTC(m[0], m[1] - 1, m[2]) : NaN; }
+  function bxAddDays(k, n){ const d = new Date(bxDay(k) + n * 864e5); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); }
+  function rvInfo(){
+    const d = ubLoad(), r = d.rv || {}, from = r.last || r.base || (d.best || {}).date || todayKey();
+    const past = Math.round((bxDay(todayKey()) - bxDay(from)) / 864e5);
+    const left = isNaN(past) ? 0 : Math.max(0, RV.days - past);
+    return {r:r, left:left, due:left === 0, next:bxAddDays(from, RV.days)};
+  }
+
+  // ----- メニューの 入口(トキクイを たおしたら あらわれる) -----
+  function renderBxBoxes(){
+    if(!bxUnlocked()){
+      rvBox.className = 'lb-box rv-box hidden'; rvBox.innerHTML = '';
+      rushBox.className = 'lb-box rush-box hidden'; rushBox.innerHTML = '';
+      return;
+    }
+    const v = rvInfo(), rs = ubLoad().rush || {};
+    const win = v.r.win ? '<div class="lb-best">🛡️ おいはらった かいすう ' + v.r.win + '</div>' : '';
+    if(v.due){
+      rvBox.className = 'lb-box rv-box open';
+      rvBox.innerHTML = '<div class="lb-fig rv-fig">' + wasureSVG() + '</div><div class="lb-tx"><h3>😈 ワスレドンが ふっかつ した!</h3>' +
+        '<p>しばらく といて いない 式や、まちがえた 式を ねらって くるよ。' + RV.n + 'かい こうげきして おいはらおう!</p>' + win +
+        '<div class="lb-btns"><button id="rvGoBtn">⚔️ おいはらう</button></div></div>';
+      $lb('rvGoBtn').addEventListener('click', () => bxStart('rv'));
+    } else {
+      rvBox.className = 'lb-box rv-box sleep';
+      rvBox.innerHTML = '<div class="lb-fig rv-fig">' + wasureSVG() + '<i class="rv-z">💤</i></div><div class="lb-tx"><h3>💤 ワスレドンは ねむって いる…</h3>' +
+        '<p>あと <b>' + v.left + '日</b>で めを さますかも。<br>それまで 九九を わすれないでね。</p>' + win + '</div>';
+    }
+    rushBox.className = 'lb-box rush-box open';
+    rushBox.innerHTML = '<div class="lb-fig rush-fig"><span class="r1">' + wasureSVG() + '</span><span class="r2">' + ubBossImg('kd') + '</span><span class="r3">' + ubBossImg('tk') + '</span></div>' +
+      '<div class="lb-tx"><h3>🏁 ボスラッシュ</h3><p>ワスレドン → ククドラ → トキクイを つづけて たおそう! あいだに「九九の ひょうの なぞ」も あるよ。</p>' +
+      (rs.clear ? '<div class="lb-best">🏁 クリア ' + rs.clear + 'かい　ベスト ' + lbTime(rs.time) + '</div>'
+        : rs.far ? '<div class="lb-best">🚩 さいこう:' + bxStageName(Math.min(rs.far, RUSH.stages.length - 1)) + ' まで</div>' : '') +
+      '<div class="lb-btns"><button id="rushGoBtn">🏁 ちょうせん</button></div></div>';
+    $lb('rushGoBtn').addEventListener('click', () => bxStart('rush'));
+  }
+  function bxStageName(i){ const k = RUSH.stages[i].k; return k === 'nazo' ? (i < 2 ? '1つめの なぞ' : '2つめの なぞ') : BX_NAME[k]; }
+
+  // ----- 九九の ひょうの なぞ(案2:九九の きまり) -----
+  // swap:かけられる数と かける数を 入れかえても 答えは 同じ / step:かける数が 1 ふえると かけられる数だけ ふえる / count:同じ 答えに なる 式の 数
+  function nzSwap(){
+    let a, b; do{ a = 2 + bxRnd(8); b = 2 + bxRnd(8); } while(a === b);
+    const p = a * b, c = [], ok = (x, y) => x >= 1 && x <= 9 && y >= 1 && y <= 9 && x * y !== p;
+    shuffle([[b, a + 1], [b, a - 1], [b + 1, a], [b - 1, a], [a, b + 1], [a + 1, b], [a, b - 1], [a - 1, b]]).forEach(e => {
+      if(c.length < 3 && ok(e[0], e[1]) && !c.some(x => (x[0] === e[0] && x[1] === e[1]) || (x[0] === e[1] && x[1] === e[0]))) c.push(e);
+    });
+    const tx = e => e[0] + ' × ' + e[1];
+    return {t:'nazo', kind:'swap', q:a + ' × ' + b + ' と 答えが<br>同じに なる 式は?', opts:shuffle([[b, a]].concat(c)).map(tx), ans:tx([b, a]),
+      cells:[[a, b], [b, a]],
+      exp:'かけられる数と かける数を 入れかえても、答えは 同じ。<br><b>' + a + ' × ' + b + ' = ' + b + ' × ' + a + ' = ' + p + '</b>'};
+  }
+  function nzStep(){
+    const a = 2 + bxRnd(8);
+    if(Math.random() < .5){
+      const b = 1 + bxRnd(8), p = a * b, s = new Set([a]);
+      [b, a + 1, a - 1, b + 1, 1, 10].forEach(x => { if(s.size < 4 && x >= 1) s.add(x); });
+      while(s.size < 4) s.add(1 + bxRnd(10));
+      return {t:'nazo', kind:'step', q:a + ' × ' + b + ' = ' + p + '<br>' + a + ' × ' + (b + 1) + ' の 答えは、' + p + ' より いくつ 大きい?', opts:shuffle([...s]).map(String), ans:String(a),
+        cells:[[a, b], [a, b + 1]],
+        exp:'かける数が 1 ふえると、答えは かけられる数の <b>' + a + '</b> だけ ふえる。<br><b>' + a + ' × ' + (b + 1) + ' = ' + p + ' + ' + a + ' = ' + (p + a) + '</b>'};
+    }
+    const s = new Set([a]);
+    [a + 1, a - 1, a * 2, 1, 9].forEach(x => { if(s.size < 4 && x >= 1) s.add(x); });
+    while(s.size < 4) s.add(1 + bxRnd(10));
+    const row = []; for(let b=1; b<=9; b++) row.push([a, b]);
+    return {t:'nazo', kind:'step', q:a + 'の段の 答えは、<br>いくつずつ ふえる?', opts:shuffle([...s]).map(String), ans:String(a), cells:row,
+      exp:a + 'の段の 答えは <b>' + a + 'ずつ</b> ふえる。<br>' + [1,2,3,4,5].map(b => a * b).join(' → ') + ' → …'};
+  }
+  const NZ_P = (() => { const r = {1:[], 2:[], 3:[], 4:[]}; for(let p=1; p<=81; p++){ const n = ubEqs(p).length; if(r[n]) r[n].push(p); } return r; })();
+  function nzCount(){
+    const n = 1 + bxRnd(4), p = NZ_P[n][bxRnd(NZ_P[n].length)], eqs = ubEqs(p);
+    return {t:'nazo', kind:'count', q:'九九の ひょうで、答えが <b>' + p + '</b> に<br>なる ところは いくつ ある?', opts:['1こ', '2こ', '3こ', '4こ'], ans:n + 'こ', cells:eqs,
+      exp:'答えが ' + p + ' に なるのは <b>' + eqs.map(e => e[0] + '×' + e[1]).join('、') + '</b> の ' + n + 'こ。'};
+  }
+  const nzMake = () => shuffle([nzSwap(), nzStep(), nzCount()]);
+  function nzTable(cells){
+    let h = '<div class="bx-tbl"><i class="h c">×</i>';
+    for(let b=1; b<=9; b++) h += '<i class="h">' + b + '</i>';
+    for(let a=1; a<=9; a++){
+      h += '<i class="h">' + a + '</i>';
+      for(let b=1; b<=9; b++) h += '<i' + (cells.some(c => c[0] === a && c[1] === b) ? ' class="on"' : '') + '>' + (a * b) + '</i>';
+    }
+    return h + '</div>';
+  }
+
+  // ----- たたかいの じょうたい -----
+  let BX = null;          // {mode:'rv'|'rush', hearts, time, turn, n, miss:[], recent:[] …}
+  let bxCur = null, bxSel = null;
+  let bxTimerId = null, bxBusy = true, bxPaused = false, bxWaiting = false, bxT0 = 0, bxLimit = 0;
+  let bxFxEnd = null, bxFxTimer = null, bxSkipAt = 0;
+  function bxFx(ms, done){
+    clearTimeout(bxFxTimer);
+    bxFxEnd = () => { bxFxEnd = null; clearTimeout(bxFxTimer); done(); };
+    bxFxTimer = setTimeout(() => { if(bxFxEnd) bxFxEnd(); }, ms);
+  }
+  bxScreen.addEventListener('pointerdown', e => {
+    if(e.target.closest('.lb-quit,.lb-ov')) return;
+    if(bxFxEnd && !bxPaused && Date.now() >= bxSkipAt) bxFxEnd();
+  });
+  function bxBossFx(cls){ const el = BXE.boss; el.classList.remove('hit', 'big-hit', 'atk', 'down'); void el.offsetWidth; el.classList.add(cls); }
+  function bxShake(){ bxScreen.classList.remove('shake'); void bxScreen.offsetWidth; bxScreen.classList.add('shake'); }
+  function bxFlash(kind){ const f = document.createElement('div'); f.className = 'lb-flash ' + kind; bxScreen.appendChild(f); setTimeout(() => f.remove(), 750); }
+  function bxHideQ(off){ BXE.choices.classList.toggle('off', off); BXE.timer.classList.toggle('off', off); }
+  const bxStageK = () => BX.mode === 'rv' ? 'ws' : RUSH.stages[BX.st].k;
+  function bxSetBoss(k){
+    bxScreen.className = 'screen active bx-' + k + (BX.mode === 'rv' ? ' bx-rv' : '');
+    BXE.boss.className = 'lb-boss bx-boss';
+    BXE.boss.innerHTML = k === 'ws' ? '<div class="wsd-s"' + (BX.mode === 'rv' ? ' style="--s:.82"' : '') + '>' + wasureSVG() + '</div>'
+      : k === 'nazo' ? '<div class="bx-nzfig">🧩</div>'
+      : '<div class="bx-bimg">' + ubBossImg(k) + '</div>';
+    BXE.team.innerHTML = BX.mode === 'rush' ? ubTeamHTML() : '';
+  }
+  function bxRender(){
+    const H = BX.mode === 'rv' ? RV.hearts : RUSH.hearts, h = Math.max(0, BX.hearts);
+    BXE.hearts.innerHTML = '❤️'.repeat(h) + '🤍'.repeat(Math.max(0, H - h)) + '<small>&nbsp;</small>';
+    const k = bxStageK();
+    if(BX.mode === 'rv'){
+      BXE.count.innerHTML = '😈 ワスレドン<small>ふっかつ</small>';
+      BXE.stage.innerHTML = '';
+    } else {
+      BXE.count.innerHTML = '🏁 ボスラッシュ<small>' + (BX.st + 1) + ' / ' + RUSH.stages.length + '</small>';
+      BXE.stage.innerHTML = RUSH.stages.map((s, i) => '<span class="' + (i < BX.st ? 'done' : i === BX.st ? 'now' : '') + '">' + (i < BX.st ? '✔' : BX_ICON[s.k]) + '</span>').join('<b>›</b>');
+    }
+    if(k === 'nazo'){
+      BXE.hp.className = 'lb-hp bx-nzbar';
+      BXE.hp.innerHTML = '<b style="width:' + (BX.nz.i / BX.nz.qs.length * 100) + '%"></b><span>🧩 なぞ ' + Math.min(BX.nz.i + 1, BX.nz.qs.length) + ' / ' + BX.nz.qs.length + '　ぜんぶ 正解で 💖+1</span>';
+      return;
+    }
+    const r = Math.max(0, BX.hp) / BX.max;
+    BXE.hp.className = 'lb-hp' + (r <= .3 ? ' low' : r <= .6 ? ' mid' : '');
+    BXE.hp.innerHTML = '<b style="width:' + (r * 100) + '%"></b><span>' + (BX.mode === 'rv' ? 'ワスレドン あと ' + Math.max(0, BX.hp) + 'かい'
+      : BX_NAME[k] + ' HP ' + Math.max(0, BX.hp) + ' / ' + BX.max + (BX.fast ? '　⏳ 3びょう' : '')) + '</span>';
+  }
+
+  // ふっかつ戦の 10問:さいきん まちがえた 式(新しい じゅん) ＋ しばらく といて いない 式(きろくの 古い じゅん)
+  function rvPickList(){
+    const z = loadZukan(), all = [];
+    for(let a=1; a<=9; a++) for(let b=1; b<=9; b++){ const c = getCard(z, a, b); all.push({k:cardKey(a, b), t:c.t || '', w:c.w || '', m:c.m || 0, r:Math.random()}); }
+    let weak = all.filter(x => x.w).sort((x, y) => x.w < y.w ? 1 : x.w > y.w ? -1 : y.m - x.m || x.r - y.r);
+    if(!weak.length) weak = all.filter(x => x.m > 0).sort((x, y) => y.m - x.m || x.r - y.r);   // v3.31 より まえの きろく
+    const out = weak.slice(0, RV.weak).map(x => x.k);
+    all.filter(x => out.indexOf(x.k) === -1).sort((x, y) => x.t < y.t ? -1 : x.t > y.t ? 1 : x.r - y.r)
+      .forEach(x => { if(out.length < RV.n) out.push(x.k); });
+    return shuffle(out);
+  }
+  function bxNew(mode){
+    const S = {mode:mode, hearts:mode === 'rv' ? RV.hearts : RUSH.hearts, time:0, turn:0, n:0, miss:[], recent:[]};
+    if(mode === 'rv'){ S.list = rvPickList(); S.rev = []; S.hp = S.max = RV.n; }
+    else { S.st = 0; S.nzOk = 0; S.nzN = 0; }
+    return S;
+  }
+  function bxStart(mode){
+    BX = bxNew(mode);
+    currentMode = {type:'uraboss', sub:mode};   // 図鑑の きろくは うらボス戦と 同じ(まちがえても にげない)
+    runEvents = [];
+    clearTimeout(bxFxTimer); bxFxEnd = null; bxStopTimer();
+    bxPaused = false; bxWaiting = false; bxBusy = true; bxCur = null;
+    BXE.fx.innerHTML = ''; BXE.msg.innerHTML = ''; BXE.conf.className = 'lb-ov hidden';
+    BXE.who.innerHTML = ''; BXE.tag.textContent = ''; BXE.qtext.className = 'lb-qtext'; BXE.qtext.textContent = '？ × ？'; BXE.found.innerHTML = ''; BXE.choices.innerHTML = '';
+    BXE.quit.classList.remove('off');
+    showScreen(bxScreen);
+    if(mode === 'rush'){ bxStageStart(); return; }
+    bxSetBoss('ws'); bxRender(); bxHideQ(true);
+    bxOv('<h2>😈 ワスレドンが ふっかつ した!</h2><div class="wsd-big">' + wasureSVG() + '</div>' +
+      '<p>「ククク… わすれた 九九は ないか?」</p>' +
+      '<div class="lb-rule">⚔️ ' + RV.n + 'かい こうげきすると おいはらえる<br>❤️ ハートは 3つ。まちがいと 時間ぎれで 1つ へる<br>⏰ 1問 ' + (RV.ms / 1000) + 'びょう<br>🩹 まちがえた 式は、あとで もう一度 出るよ<br>🌈 こうげきするのは、その 式の なかま</div>',
+      '⚔️ たたかう', bxNext, true);
+  }
+  function bxOv(html, btn, cb, back){
+    const ov = BXE.ov;
+    ov.className = 'lb-ov';
+    ov.innerHTML = html + '<button class="big-btn" id="bxOvBtn">' + btn + '</button>' + (back ? '<button class="secondary-btn" id="bxOvBack">🏠 メニューへ もどる</button>' : '');
+    $lb('bxOvBtn').addEventListener('click', () => { ov.className = 'lb-ov hidden'; ov.innerHTML = ''; cb(); });
+    if(back) $lb('bxOvBack').addEventListener('click', () => { ov.className = 'lb-ov hidden'; ov.innerHTML = ''; bxExit(); });
+  }
+  function bxExit(){
+    clearTimeout(bxFxTimer); bxFxEnd = null; bxStopTimer(); bxPaused = false; bxWaiting = false;
+    BX = null; bxCur = null;
+    refreshMenu(); showScreen(startScreen);
+  }
+  // ボスラッシュの ステージの はじめ
+  function bxStageStart(){
+    const S = RUSH.stages[BX.st];
+    BX.fast = false; BX.recent = [];
+    if(S.k === 'nazo') BX.nz = {i:0, ok:0, qs:nzMake()};
+    else { BX.hp = BX.max = S.hp; }
+    bxSetBoss(S.k); bxRender(); bxHideQ(true);
+    BXE.who.innerHTML = ''; BXE.tag.textContent = ''; BXE.qtext.className = 'lb-qtext'; BXE.qtext.textContent = ''; BXE.found.innerHTML = ''; BXE.choices.innerHTML = '';
+    const strip = '<div class="bx-stage bx-ovstage">' + BXE.stage.innerHTML + '</div>';
+    if(BX.st === 0){
+      bxOv('<h2>🏁 ボスラッシュ</h2>' + strip + '<div class="bx-ofig">' + wasureSVG() + '</div>' +
+        '<div class="lb-rule">⚔️ ワスレドン → ククドラ → トキクイを つづけて たおす<br>🌟 たたかうのは しんの すがたの ぬし 9ひき<br>❤️ ハートは ぜんぶで 3つ。まちがいと 時間ぎれで 1つ へる<br>🧩 あいだの なぞを 3問 ぜんぶ 正解すると ハートが 1つ もどる<br>⏰ 1問 5びょう(トキクイは とちゅうから 3びょう)<br>⏱ こたえた 時間が タイムに なる(なぞは ふくめない)</div>',
+        '⚔️ スタート', bxNext, true);
+    } else if(S.k === 'nazo'){
+      bxOv('<h2>🧩 九九の ひょうの なぞ</h2>' + strip + '<div class="bx-ofig nz">' + nzTable([]) + '</div>' +
+        '<div class="lb-rule">九九の ひょうの きまりを つかって とこう<br>⏰ 時間は ないよ。よく 考えてね<br>💖 3問 ぜんぶ 正解で ハートが 1つ もどる<br>✖ まちがえても ハートは へらない</div>',
+        '🧩 とく', bxNext);
+    } else {
+      bxOv('<h2>' + BX_ICON[S.k] + ' つぎは ' + BX_NAME[S.k] + '!</h2>' + strip + '<div class="bx-ofig">' + ubBossImg(S.k, '', true) + '</div>' +
+        '<div class="lb-rule">' + (S.k === 'kd' ? '🐉 まちがえた ことの ある 式を よく ねらって くる' : '⏳ ふつうの 九九・□の 九九・答えから 式 が 出る<br>⏳ HPが はんぶんに なると 1問 3びょうに') + '</div>',
+        '⚔️ たたかう', bxNext);
+    }
+  }
+
+  function bxPickAB(weakOK){
+    const z = loadZukan(), all = [];
+    for(let a=1; a<=9; a++) for(let b=1; b<=9; b++){ const k = cardKey(a, b); if(BX.recent.indexOf(k) === -1) all.push({a:a, b:b, m:getCard(z, a, b).m || 0}); }
+    const weak = all.filter(x => x.m > 0).sort((x, y) => y.m - x.m).slice(0, 15);
+    if(weakOK && weak.length && Math.random() < UBC.weak){
+      let t = weak.reduce((s, x) => s + x.m, 0), r = Math.random() * t;
+      for(const x of weak){ r -= x.m; if(r <= 0) return x; }
+      return weak[0];
+    }
+    return all[bxRnd(all.length)];
+  }
+  function bxPick(){
+    if(BX.mode === 'rv'){
+      let i = BX.rev.findIndex(r => r.due <= BX.turn);
+      if(i < 0 && !BX.list.length && BX.rev.length){ i = 0; BX.rev.forEach((r, j) => { if(r.due < BX.rev[i].due) i = j; }); }
+      let k, rev = false;
+      if(i >= 0){ k = BX.rev.splice(i, 1)[0].k; rev = true; }
+      else if(BX.list.length) k = BX.list.shift();
+      else return null;
+      const ab = lbKa(k);
+      return {t:'n', k:k, a:ab[0], b:ab[1], p:ab[0] * ab[1], rev:rev};
+    }
+    const sk = bxStageK();
+    let t = 'n';
+    if(sk === 'tk'){ let r = Math.random(); for(const m of UBC.mix){ r -= m[1]; if(r <= 0){ t = m[0]; break; } } }
+    if(t === 'eq'){
+      if(!BX.eqBag || !BX.eqBag.length){
+        BX.eqBag = shuffle(UB_EQ_P);
+        if(BX.eqBag.length > 1 && BX.eqBag[0] === BX.eqLast) BX.eqBag.push(BX.eqBag.shift());
+      }
+      const p = BX.eqBag.shift(); BX.eqLast = p;
+      return {t:'eq', p:p, ans:ubEqs(p), got:[]};
+    }
+    const x = bxPickAB(sk === 'kd'), k = cardKey(x.a, x.b);
+    BX.recent.push(k); if(BX.recent.length > 6) BX.recent.shift();
+    if(t === 'mushi') return {t:Math.random() < .5 ? 'mL' : 'mR', a:x.a, b:x.b, p:x.a * x.b};
+    return {t:'n', a:x.a, b:x.b, p:x.a * x.b};
+  }
+
+  function bxNext(){
+    if(!BX) return;
+    if(bxPaused){ bxWaiting = true; return; }
+    BXE.fx.innerHTML = ''; BXE.msg.innerHTML = '';
+    if(BX.mode === 'rush'){
+      const sk = bxStageK();
+      if(sk === 'nazo'){
+        if(BX.nz.i >= BX.nz.qs.length){ bxNazoEnd(); return; }
+        bxCur = BX.nz.qs[BX.nz.i]; bxShowQ(); return;
+      }
+      if(sk === 'tk' && !BX.fast && BX.hp <= BX.max / 2){
+        BX.fast = true; bxRender(); bxHideQ(true);
+        BXE.msg.innerHTML = '<div class="lb-label big">⏳ トキクイが 時を はやめた!</div><br><div class="lb-sub">ここからは 1問 ' + (RUSH.fastMs / 1000) + 'びょう!</div>';
+        bxBossFx('atk'); bxShake();
+        bxSkipAt = Date.now() + 800;
+        bxFx(2200, bxNext);
+        return;
+      }
+    }
+    bxCur = bxPick(); bxSel = null;
+    if(!bxCur){ bxPlayWin(); return; }
+    bxShowQ();
+  }
+  function bxBtn(text, fn){
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn'; btn.textContent = text;
+    btn.addEventListener('click', () => fn(btn));
+    BXE.choices.appendChild(btn);
+    return btn;
+  }
+  function bxShowQ(){
+    const q = bxCur;
+    bxRender();
+    BXE.choices.innerHTML = '';
+    BXE.choices.className = 'choices' + (q.t === 'eq' ? ' ub-pad' : q.t === 'nazo' ? ' bx-txt' : '');
+    BXE.found.innerHTML = '';
+    BXE.qtext.className = 'lb-qtext' + (q.t === 'nazo' ? ' bx-long' : '');
+    if(BX.mode === 'rush'){ const on = q.t === 'n' || q.t === 'mL' || q.t === 'mR' ? q.a : 0; [...BXE.team.children].forEach((c, i) => c.classList.toggle('on', i + 1 === on)); }
+    if(q.t === 'nazo'){
+      BXE.who.innerHTML = '<span class="ub-qi">🧩</span>';
+      BXE.tag.className = 'lb-tag'; BXE.tag.textContent = '九九の ひょうの なぞ ' + (BX.nz.i + 1) + ' / ' + BX.nz.qs.length;
+      BXE.qtext.innerHTML = q.q;
+      q.opts.forEach(o => bxBtn(o, btn => bxNazoAns(o, btn)));
+      BXE.choices.classList.remove('off'); BXE.timer.classList.add('off');
+      bxBusy = false;
+      return;
+    }
+    if(q.t === 'eq'){
+      BXE.who.innerHTML = '<span class="ub-qi">🧩</span>';
+      BXE.tag.className = 'lb-tag'; BXE.tag.textContent = q.p + 'に なる 式を ぜんぶ 見つけよう';
+      bxEqRender();
+      for(let d=1; d<=9; d++) bxBtn(d, btn => bxEqTap(d, btn));
+      const cl = bxBtn('けす', () => { if(bxBusy || bxPaused) return; bxSel = null; bxEqRender(); });
+      cl.classList.add('ub-clear');
+    } else {
+      if(BX.mode === 'rv'){
+        BXE.who.innerHTML = lbMonSVG(q.k);
+        BXE.tag.className = 'lb-tag' + (q.rev ? ' rev' : '');
+        BXE.tag.textContent = (q.rev ? '🩹 もう一度! ' : '') + lbName(q.k);
+      } else {
+        BXE.who.innerHTML = shinImg(q.a);
+        BXE.tag.className = 'lb-tag'; BXE.tag.textContent = shinName(q.a);
+      }
+      BXE.qtext.textContent = ubEqText(q);
+      const ans = ubQAns(q);
+      (q.t === 'n' ? makeChoices(ans) : ubDigitChoices(ans)).forEach(o => bxBtn(o, btn => { if(bxBusy || bxPaused) return; bxJudge(o === ans, false, btn); }));
+    }
+    bxHideQ(false);
+    bxBusy = false;
+    const per = BX.mode === 'rv' ? RV.ms : BX.fast ? RUSH.fastMs : RUSH.ms;
+    bxLimit = per * (q.t === 'eq' ? q.ans.length : 1);
+    bxStartTimer();
+  }
+  function bxEqRender(){
+    const q = bxCur;
+    BXE.qtext.textContent = (bxSel === null ? '□' : bxSel) + ' × □ = ' + q.p;
+    BXE.found.innerHTML = q.ans.map((e, i) => i < q.got.length ? '<span class="ok">✓ ' + q.got[i][0] + '×' + q.got[i][1] + '</span>' : '<span>□×□</span>').join('') +
+      '<small>あと ' + (q.ans.length - q.got.length) + 'こ</small>';
+  }
+  function bxEqTap(d, btn){
+    if(bxBusy || bxPaused || !bxCur || bxCur.t !== 'eq') return;
+    const q = bxCur;
+    if(bxSel === null){ bxSel = d; bxEqRender(); return; }
+    const a = bxSel, b = d; bxSel = null;
+    if(a * b !== q.p){ q.bad = [a, b]; BXE.qtext.textContent = a + ' × ' + b + ' = ' + q.p + ' ✖'; bxJudge(false, false, btn); return; }
+    if(q.got.some(e => e[0] === a && e[1] === b)){ bxEqRender(); showToast('👀 ' + a + '×' + b + ' は もう 見つけたよ'); return; }
+    q.got.push([a, b]);
+    handleCardEvent(recordAnswer(a, b, true, currentMode));
+    bxEqRender();
+    if(q.got.length === q.ans.length) bxJudge(true, false, null);
+    else showToast('✓ ' + a + '×' + b + '=' + q.p + ' あと ' + (q.ans.length - q.got.length) + 'こ', 'recover');
+  }
+  function bxStartTimer(){
+    bxStopTimer();
+    bxT0 = Date.now();
+    BXE.timer.classList.remove('warn'); BXE.bar.style.transform = 'scaleX(1)';
+    bxTimerId = setInterval(() => {
+      const left = bxLimit - (Date.now() - bxT0);
+      BXE.bar.style.transform = 'scaleX(' + Math.max(0, left / bxLimit).toFixed(3) + ')';
+      BXE.timer.classList.toggle('warn', left <= 1500);
+      if(left <= 0){ bxStopTimer(); bxJudge(false, true, null); }
+    }, 50);
+  }
+  function bxStopTimer(){ if(bxTimerId){ clearInterval(bxTimerId); bxTimerId = null; } }
+  const bxMissText = q => q.t === 'eq' ? (q.bad ? q.bad[0] + '×' + q.bad[1] + ' は ' + (q.bad[0] * q.bad[1]) : q.p + 'に なる 式') : q.a + '×' + q.b + '=' + q.p;
+
+  // ok:正解 / timeout:時間ぎれ
+  function bxJudge(ok, timeout, btn){
+    if(bxBusy || !BX || !bxCur) return;
+    bxBusy = true; bxStopTimer();
+    const q = bxCur;
+    BX.time += Math.min(bxLimit, Date.now() - bxT0);   // こたえた 時間だけ(えんしゅつは ふくめない)
+    BX.turn++;
+    if(q.t !== 'eq'){
+      const ans = ubQAns(q);
+      BXE.choices.querySelectorAll('.choice-btn').forEach(x => { x.disabled = true; if(+x.textContent === ans) x.classList.add('correct'); });
+      // ふっかつ戦は 時間ぎれも まちがいと して きろく(わすれて いる かもしれない 式)
+      if(!timeout || BX.mode === 'rv') handleCardEvent(recordAnswer(q.a, q.b, ok, currentMode));
+    } else BXE.choices.querySelectorAll('.choice-btn').forEach(x => { x.disabled = true; });
+    if(btn && !ok) btn.classList.add('wrong');
+    BXE.timer.classList.add('off');
+    if(ok){
+      BX.n++;
+      const dmg = BX.mode === 'rv' ? 1 : RUSH.atk * (q.t === 'eq' ? q.ans.length : 1);
+      BX.hp = Math.max(0, BX.hp - dmg);
+      if(!BX.hp) BXE.quit.classList.add('off');
+      bxPlayAttack(q, dmg);
+    } else {
+      BX.hearts--;
+      BX.miss.push(bxMissText(q));
+      if(BX.mode === 'rv') BX.rev.push({k:q.k, due:BX.turn + RV.again});
+      if(BX.hearts <= 0) BXE.quit.classList.add('off');
+      bxPlayHurt(q, timeout);
+    }
+  }
+
+  // ----- えんしゅつ -----
+  function bxPlayAttack(q, dmg){
+    const a = q.t === 'eq' ? q.got[0][0] : q.a;
+    let html = BX.mode === 'rv'
+      ? '<div class="lb-mon st-den" style="--ox:0px">' + lbMonSVG(q.k) + '</div>'
+      : '<div class="lb-mon ub-mon" style="--ox:0px">' + shinImg(a) + '</div>';
+    for(let j=0; j<5; j++){
+      const sp = (j - 2) * 16;
+      html += '<i class="lb-shot st-den" style="left:calc(50% + ' + sp + 'px);--dx:' + (sp * .4) + 'px;animation-delay:' + (.2 + j * .06) + 's">' + LB_FX[a - 1] + '</i>';
+    }
+    BXE.fx.innerHTML = html;
+    const label = q.rev ? '🩹 もう一度 できた!' : q.t === 'eq' ? '🧩 ' + q.ans.length + 'こ ぜんぶ 見つけた!' : '';
+    const waza = BX.mode === 'rv' ? LB_DEN[a - 1] : UB_WAZA[a - 1];
+    BXE.msg.innerHTML = '<div class="lb-label"' + (label ? '' : ' style="visibility:hidden"') + '>' + (label || '.') + '</div>' +
+      '<div class="lb-waza st-den">' + waza + '!</div>' +
+      '<div class="lb-dmg st-den">' + (BX.mode === 'rv' ? (BX.hp ? 'あと ' + BX.hp + 'かい!' : 'とどめ!') : dmg + ' ダメージ!') + '</div>';
+    setTimeout(() => { if(!BX) return; bxBossFx('big-hit'); bxRender(); }, 400);
+    bxSkipAt = Date.now() + 420;
+    bxFx(900 + (q.rev ? 150 : 0), () => {
+      if(!BX) return;
+      if(BX.hp > 0) bxNext();
+      else if(BX.mode === 'rv') bxPlayWin();
+      else bxStageClear();
+    });
+  }
+  function bxAnsHTML(q){
+    if(q.t === 'eq') return '<div class="lb-ans">' + q.ans.map(e => e[0] + '×' + e[1]).join('　') + ' = <b>' + q.p + '</b></div>';
+    return '<div class="lb-ans">' + q.a + ' × ' + q.b + ' = <b>' + q.p + '</b></div>';
+  }
+  function bxPlayHurt(q, timeout){
+    bxRender();
+    const k = bxStageK();
+    BXE.fx.innerHTML = '<div class="lb-wave"></div>';
+    bxBossFx('atk'); bxShake();
+    const atk = k === 'kd' ? '🐉 ククドラの かみつき!' : k === 'tk' ? '⏳ トキクイの 時の のろい!' : timeout ? '⏰ ワスレドンの のろい!' : '💥 ワスレドンの はんげき!';
+    BXE.msg.innerHTML = '<div class="lb-label dark">' + (timeout && k !== 'ws' ? '⏰ 時間ぎれ! ' : '') + atk + '</div><br>' + bxAnsHTML(q) +
+      '<div class="lb-sub">' + (BX.hearts <= 0 ? 'ハートが なくなった…' : 'ハートが 1つ へった。' + (BX.mode === 'rv' ? 'この 式は あとで もう一度 出るよ' : 'まだ いける!')) + '</div>';
+    bxSkipAt = Date.now() + 1000;   // 正しい 答えを 見る 時間は とばせない
+    bxFx(2200, () => { if(!BX) return; if(BX.hearts <= 0) bxLose(); else bxNext(); });
+  }
+  function bxStageClear(){
+    bxHideQ(true);
+    const k = bxStageK();
+    setTimeout(() => { if(!BX) return; bxBossFx('down'); bxFlash('white'); bxShake(); }, 200);
+    BXE.msg.innerHTML = '<div class="lb-label big">' + BX_ICON[k] + ' ' + BX_NAME[k] + 'を たおした!</div>' +
+      '<br><div class="lb-sub">⏱ ここまで ' + lbTime(BX.time) + '</div>';
+    bxSkipAt = Date.now() + 900;
+    bxFx(2200, () => {
+      if(!BX) return;
+      BX.st++;
+      if(BX.st >= RUSH.stages.length) bxPlayWin(); else bxStageStart();
+    });
+  }
+  function bxNazoAns(o, btn){
+    if(bxBusy || bxPaused || !BX || !bxCur) return;
+    bxBusy = true;
+    const q = bxCur, ok = o === q.ans;
+    BXE.choices.querySelectorAll('.choice-btn').forEach(x => { x.disabled = true; if(x.textContent === q.ans) x.classList.add('correct'); });
+    if(!ok) btn.classList.add('wrong');
+    BX.nz.i++; BX.nzN++;
+    if(ok){ BX.nz.ok++; BX.nzOk++; }
+    setTimeout(() => {
+      if(!BX) return;
+      bxOv((ok ? '<h2>⭕ せいかい!</h2>' : '<h2>✖ おしい!</h2><p>答えは <b>' + q.ans + '</b></p>') +
+        '<div class="bx-exp">' + q.exp + '</div>' + nzTable(q.cells), 'つぎへ ▶', bxNext);
+    }, 500);
+  }
+  function bxNazoEnd(){
+    const all = BX.nz.ok === BX.nz.qs.length;
+    let t;
+    if(all && BX.hearts < RUSH.hearts){ BX.hearts++; t = '💖 ぜんぶ 正解! ハートが 1つ もどった!'; }
+    else if(all) t = '🌟 ぜんぶ 正解! (ハートは まんたん)';
+    else t = '🧩 ' + BX.nz.ok + ' / ' + BX.nz.qs.length + ' 問 正解。つぎの ボスへ!';
+    bxRender(); bxHideQ(true);
+    BXE.msg.innerHTML = '<div class="lb-label big">' + t + '</div>';
+    if(all) bxFlash('rainbow');
+    bxSkipAt = Date.now() + 600;
+    bxFx(1800, () => { if(!BX) return; BX.st++; bxStageStart(); });
+  }
+  function bxPlayWin(){
+    bxHideQ(true); BXE.quit.classList.add('off');
+    let shots = '';
+    for(let i=0; i<18; i++) shots += '<i class="lb-shot st-den" style="left:' + (8 + (i % 9) * 10.5) + '%;--dx:' + ((4 - i % 9) * 18) + 'px;animation-delay:' + (.3 + i * .05) + 's">' + LB_FX[i % 9] + '</i>';
+    const rv = BX.mode === 'rv';
+    BXE.fx.innerHTML = (rv ? '' : '<div class="lb-final ub-final">' + [1,2,3,4,5,6,7,8,9].map(a => '<i style="animation-delay:' + (a * .04) + 's">' + shinImg(a) + '</i>').join('') + '</div>') + shots;
+    BXE.msg.innerHTML = '<div class="lb-label big">' + (rv ? '😈 ワスレドンを おいはらった!' : '🏁 ボスラッシュ せいは!') + '</div>';
+    if(rv) setTimeout(() => { if(!BX) return; bxBossFx('down'); bxFlash('white'); bxShake(); }, 500);
+    else bxFlash('rainbow');
+    bxSkipAt = Date.now() + 1200;
+    bxFx(2400, bxWin);
+  }
+  function bxMissHTML(S){
+    if(!S.miss.length) return '';
+    const u = [...new Set(S.miss)];
+    return '<div class="lb-grow">💡 まちがえた 式:<b>' + u.join('、') + '</b><br>' +
+      (S.mode === 'rv' ? 'ワスレドンは、まちがえた 式を また ねらって くるよ' : 'れんしゅう して、また ちょうせん しよう') + '</div>';
+  }
+  function bxWin(){
+    bxStopTimer(); stopwatchEl.textContent = '🏁'; progressBar.style.width = '100%';
+    const S = BX; BX = null; bxCur = null;
+    const d = ubLoad();
+    resultBestBox.style.display = 'none';
+    resultTitle.className = 'result-title clear';
+    if(S.mode === 'rv'){
+      const r = d.rv = d.rv || {};
+      r.last = todayKey(); r.win = (r.win || 0) + 1; ubStore(d);
+      resultEmoji.textContent = '🛡️';
+      resultTitle.textContent = 'ワスレドンを おいはらった!';
+      resultBody.innerHTML = '<p style="color:#a87a4a;font-weight:bold;margin:0 0 4px;">😈 ワスレドンの ふっかつ</p>' +
+        '<div class="bx-rfig">' + wasureSVG() + '<i>💤</i></div>' +
+        '<p style="margin:4px 0">九九を わすれて いなかったね! ワスレドンは また ねむった。<br>つぎに めを さますのは <b>' + lbDate(bxAddDays(todayKey(), RV.days)) + '</b>ごろ。</p>' +
+        '<div class="lb-stats"><span>⏱ こたえた 時間<b>' + lbTime(S.time) + '</b></span><span>🛡️ おいはらった かいすう<b>' + r.win + '</b></span>' +
+        '<span>📝 こたえた 問題<b>' + S.turn + '問</b></span><span>❤️ のこりの ハート<b>' + S.hearts + '</b></span></div>' +
+        bxMissHTML(S) + cardEventsHtml();
+      retryBtn.classList.add('hidden');   // つぎは 3日 あと
+    } else {
+      const b = d.rush = d.rush || {}, first = !b.clear;
+      b.clear = (b.clear || 0) + 1;
+      const newBest = !b.time || S.time < b.time;
+      if(newBest) b.time = S.time;
+      if(!b.date) b.date = todayKey();
+      b.far = RUSH.stages.length;
+      ubStore(d);
+      resultEmoji.textContent = '🏁';
+      resultTitle.textContent = 'ボスラッシュ せいは!';
+      resultBody.innerHTML = '<p style="color:#a87a4a;font-weight:bold;margin:0 0 4px;">🏁 ワスレドン → ククドラ → トキクイ</p>' +
+        '<div class="ub-rteam">' + ubTeamHTML() + '</div>' +
+        '<p style="margin:4px 0">3体の ボスを つづけて たおした!' + (first ? ' はじめての せいは!' : '') + '</p>' +
+        (newBest && !first ? '<div class="new-record-badge">🏅 ベストタイム こうしん!</div>' : '') +
+        '<div class="lb-stats"><span>⏱ こたえた 時間<b>' + lbTime(S.time) + '</b></span><span>🏁 クリア かいすう<b>' + b.clear + '</b></span>' +
+        '<span>🧩 なぞ 正解<b>' + S.nzOk + ' / ' + S.nzN + '</b></span><span>❤️ のこりの ハート<b>' + S.hearts + '</b></span>' +
+        (!newBest ? '<span>🏅 ベスト<b>' + lbTime(b.time) + '</b></span>' : '') + '</div>' +
+        bxMissHTML(S) + cardEventsHtml();
+      retryBtn.classList.remove('hidden');
+    }
+    showScreen(resultScreen);
+  }
+  function bxLose(){
+    bxStopTimer(); stopwatchEl.textContent = '🏁'; progressBar.style.width = '0%';
+    const S = BX; BX = null; bxCur = null;
+    const d = ubLoad();
+    resultBestBox.style.display = 'none';
+    resultEmoji.textContent = '🌙';
+    resultTitle.className = 'result-title fail';
+    if(S.mode === 'rv'){
+      resultTitle.textContent = 'ワスレドンに にげられた…';
+      resultBody.innerHTML = '<p style="color:#a87a4a;font-weight:bold;margin:0 0 4px;">😈 ワスレドンの ふっかつ</p>' +
+        '<div class="bx-rfig">' + wasureSVG() + '</div>' +
+        '<div class="lb-hp ub-rhp"><b style="width:' + (S.hp / S.max * 100) + '%"></b><span>ワスレドン あと ' + S.hp + 'かい</span></div>' +
+        '<p>' + S.n + 'かい こうげき できた! なにも へらないから、もう一度 いどめるよ。</p>' +
+        bxMissHTML(S) + cardEventsHtml();
+    } else {
+      const b = d.rush = d.rush || {};
+      b.far = Math.max(b.far || 0, S.st); ubStore(d);
+      const k = RUSH.stages[S.st].k;
+      resultTitle.textContent = 'まけちゃった… でも つぎが ある!';
+      resultBody.innerHTML = '<p style="color:#a87a4a;font-weight:bold;margin:0 0 4px;">🏁 ボスラッシュ</p>' +
+        '<div class="bx-stage bx-rstage">' + RUSH.stages.map((s, i) => '<span class="' + (i < S.st ? 'done' : i === S.st ? 'now' : '') + '">' + (i < S.st ? '✔' : BX_ICON[s.k]) + '</span>').join('<b>›</b>') + '</div>' +
+        '<div class="ub-rboss">' + (k === 'ws' ? wasureSVG() : ubBossImg(k, '', true)) + '</div>' +
+        '<div class="lb-hp ub-rhp"><b style="width:' + (S.hp / S.max * 100) + '%"></b><span>' + BX_NAME[k] + ' HP ' + S.hp + ' / ' + S.max + '</span></div>' +
+        '<p><b>' + BX_NAME[k] + '</b>で ハートが なくなった。' + (S.st ? '<br>' + S.st + 'つめまで すすめたよ!' : '') + '</p>' +
+        bxMissHTML(S) + cardEventsHtml();
+    }
+    retryBtn.classList.remove('hidden');
+    showScreen(resultScreen);
+  }
+  // ひとやすみ(v3.30 と 同じ:答える まえに やすんだら、つづけるときは べつの 問題に する)
+  BXE.quit.addEventListener('click', () => {
+    if(!BX || BXE.quit.classList.contains('off') || bxPaused) return;
+    bxPaused = true; bxStopTimer();
+    const asked = !bxBusy && bxCur && bxCur.t !== 'nazo', used = asked ? Math.min(bxLimit, Date.now() - bxT0) : 0;
+    if(asked) bxBusy = true;
+    BXE.conf.className = 'lb-ov';
+    BXE.conf.innerHTML = '<h2>⏸ ひとやすみ</h2><p>' + (BX.mode === 'rv' ? 'ここで やめても なにも へらないよ。<br>ワスレドンは まって いる…' : 'ここで やめると、ボスラッシュは <b>はじめから</b> だよ。') + '</p>' +
+      '<button class="big-btn" id="bxResumeBtn">▶ つづける</button><button class="secondary-btn" id="bxExitBtn">🏠 メニューへ もどる</button>';
+    $lb('bxResumeBtn').addEventListener('click', () => {
+      BXE.conf.className = 'lb-ov hidden'; BXE.conf.innerHTML = ''; bxPaused = false;
+      if(asked){
+        BX.time += used;
+        if(BX.mode === 'rv'){ if(bxCur.rev) BX.rev.push({k:bxCur.k, due:BX.turn + RV.again}); else BX.list.push(bxCur.k); }
+        bxWaiting = false; bxNext();
+      } else if(bxWaiting){ bxWaiting = false; bxNext(); }
+    });
+    $lb('bxExitBtn').addEventListener('click', () => { BXE.conf.className = 'lb-ov hidden'; BXE.conf.innerHTML = ''; bxExit(); });
+  });
+
   // ===== v3.23 テストモード(先生の 動作確認用) =====
   // バージョンの 文字(右上の v3.23)を 3びょう いないに 5回 タッチ → パスワード → テストメニュー。
   // さいしょに データを かえる まえに、いまの きろく(kuku_ ではじまる キー ぜんぶ)を TM_BAK_KEY に 1回だけ ほぞん。
@@ -4801,6 +5472,9 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
   function tmSealLb(){ const d = lbLoad(), b = d.best = d.best || {}; d.open = 1; b.clear = Math.max(1, b.clear || 0); b.sumika = 9; lbStore(d); }
   function tmResetShin(){ const d = ubLoad(); delete d.evo; d.shin = []; if(d.card) for(let a = 1; a <= 9; a++) delete d.card[String(a)]; ubStore(d); }
 
+  // v3.31 うらボスを たおした ことに / ワスレドンを ふっかつ させる
+  function tmUbClear(){ tmSealLb(); const d = ubLoad(), b = d.best = d.best || {}; d.evo = 1; b.clear = Math.max(1, b.clear || 0); if(!b.date) b.date = todayKey(); ubStore(d); }
+  function tmRvDue(){ const d = ubLoad(); d.rv = d.rv || {}; const k = bxAddDays(todayKey(), -RV.days); d.rv.base = k; if(d.rv.last) d.rv.last = k; ubStore(d); }
   function tmOpen(){
     if(document.querySelector('.tm-ov')) return;
     const ov = ubcOverlay('tm-ov');
@@ -4824,6 +5498,8 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
       '<p><b>段を えらんで でんせつに</b>(その段の 9ひき＋ぬし)</p><div class="tm-dan">' + dan + '</div>' +
       '<button type="button" data-k="all">🌈 81ぴき ぜんぶ でんせつに</button>' +
       '<button type="button" data-k="lb">⚔️ ワスレドンを ふういん ずみに</button>' +
+      '<button type="button" data-k="ub">🐉 うらボスを たおした ことに(ふっかつ・ボスラッシュが ひらく)</button>' +
+      '<button type="button" data-k="rv">😈 ワスレドンを ふっかつ させる(' + RV.days + '日 たった ことに)</button>' +
       '<button type="button" data-k="shin" class="warn">🔄 しんの すがたを まだ に もどす(しんか演出を もう一度 見る)</button>' +
       '<div class="tm-msg"></div><hr>' +
       '<button type="button" data-k="back" class="back"' + (bak ? '' : ' disabled') + '>↩️ もとの きろくに もどす(テスト おわり)</button>' +
@@ -4834,6 +5510,8 @@ const UB_CARD = {"1":"data:image/webp;base64,UklGRuyeAABXRUJQVlA4WAoAAAAQAAAAtwE
     ov.querySelectorAll('.tm-dan button').forEach(b => b.addEventListener('click', () => { const a = +b.dataset.a; run(() => tmLegend([a]), a + 'の段を でんせつに しました'); }));
     ov.querySelector('[data-k="all"]').addEventListener('click', () => run(() => tmLegend([1,2,3,4,5,6,7,8,9]), '81ぴき ぜんぶ でんせつに しました'));
     ov.querySelector('[data-k="lb"]').addEventListener('click', () => run(tmSealLb, 'ワスレドンを ふういん ずみに しました'));
+    ov.querySelector('[data-k="ub"]').addEventListener('click', () => run(tmUbClear, 'うらボスを たおした ことに しました'));
+    ov.querySelector('[data-k="rv"]').addEventListener('click', () => run(tmRvDue, 'ワスレドンを ふっかつ させました'));
     ov.querySelector('[data-k="shin"]').addEventListener('click', () => run(tmResetShin, 'しんの すがたを まだ に もどしました'));
     ov.querySelector('[data-k="back"]').addEventListener('click', () => { msg.textContent = tmRestore() ? '↩️ もとの きろくに もどしました' : 'もどせませんでした'; tmBadge(); setTimeout(() => { ov.remove(); refreshMenu(); }, 700); });
     ov.querySelector('[data-k="close"]').addEventListener('click', close);
